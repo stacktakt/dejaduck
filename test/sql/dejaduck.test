@@ -1,0 +1,48 @@
+# name: test/sql/dejaduck.test
+# description: Loading DejaDuck registers its options and keeps ordinary DuckDB tables usable
+# group: [dejaduck]
+
+# A missing or incompatible module must fail the test. A require would skip it.
+statement ok
+LOAD '{BUILD_DIRECTORY}/extension/dejaduck/dejaduck.duckdb_extension';
+
+query TT
+SELECT current_setting('dejaduck_scope'), current_setting('dejaduck_mode');
+----
+off	grouped
+
+statement ok
+CREATE TABLE sales(amount BIGINT, delivered BOOLEAN);
+
+statement ok
+INSERT INTO sales VALUES (7, true), (3, false), (2, true), (NULL, true);
+
+statement ok
+SET dejaduck_tables = 'memory.main.sales';
+
+statement ok
+SET dejaduck_scope = 'session';
+
+statement ok
+SET dejaduck_min_rows = 0;
+
+statement ok
+SET dejaduck_mode = 'hybrid';
+
+query I
+SELECT sum(amount) FROM sales WHERE delivered;
+----
+9
+
+statement ok
+INSERT INTO sales VALUES (5, true);
+
+query I
+SELECT sum(amount) FROM sales WHERE delivered;
+----
+14
+
+query I
+SELECT sum(amount) FROM sales WHERE NOT delivered;
+----
+3

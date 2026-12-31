@@ -13,7 +13,12 @@ import duckdb
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from build import NAME, native
 
-binary = (Path("build") / native() / (NAME + ".duckdb_extension")).resolve()
+module_dir = (
+    Path("build/release/extension") / NAME
+    if "--community" in sys.argv
+    else Path("build") / native()
+)
+binary = (module_dir / (NAME + ".duckdb_extension")).resolve()
 tables = "lake.sales.events,lake.sales.many"
 
 

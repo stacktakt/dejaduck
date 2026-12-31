@@ -58,6 +58,36 @@ jobs:
           python tests/correctness.py --ivm
       - name: Verify repository install with disposable signing key
         run: python tests/install.py
+      - name: Check out DuckDB for the community build
+        if: matrix.target == 'linux_amd64'
+        uses: actions/checkout@v4
+        with:
+          repository: duckdb/duckdb
+          ref: 8d78114e90a53823803660bf821f6073ac87da8c # v2.0.1
+          path: duckdb
+          persist-credentials: false
+      - name: Check out DuckDB extension build tools
+        if: matrix.target == 'linux_amd64'
+        uses: actions/checkout@v4
+        with:
+          repository: duckdb/extension-ci-tools
+          ref: e97b2bf7210a29f58546bbdce4e8ac169316377c # v2.0-cyanoptera
+          path: extension-ci-tools
+          persist-credentials: false
+      - name: Build and test the community module
+        if: matrix.target == 'linux_amd64'
+        env:
+          DUCKDB_VERSION: v${{ matrix.engine }}
+          DUCKDB_PLATFORM: ${{ matrix.target }}
+          DUCKDB_PREBUILT_LIBRARY: ${{ github.workspace }}/build/${{ matrix.target }}/libduckdb_static.a
+          DUCKDB_PREBUILT_EXTENSIONS: core_functions;icu;json;parquet
+          CMAKE_BUILD_PARALLEL_LEVEL: 3
+          GEN: ninja
+        run: |
+          make configure_ci
+          make release
+          make test_release
+          python tests/correctness.py --community
       - name: Retain tested release inputs
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4

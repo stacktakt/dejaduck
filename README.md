@@ -82,6 +82,20 @@ python tests/workload.py
 
 The install test stages a temporary local repository, signs the build with a throwaway key and runs [demo.sql](demo.sql) in a fresh stock CLI with signature verification on. It checks that a damaged signature is rejected. The separate Python correctness suite loads your locally built binary in an isolated unsigned development process. Never enable unsigned loading for untrusted files.
 
+### Check the community build
+
+DuckDB's community workflow supplies `duckdb/` and `extension-ci-tools/` before invoking the [Makefile](Makefile). Our [Linux CI job](.github/workflows/native.yml) pins both checkouts, uses the release libraries from `tools/build.py` and runs the following checks with `DUCKDB_VERSION=v2.0.1`.
+
+```sh
+export DUCKDB_VERSION=v2.0.1
+make configure_ci
+make release
+make test_release
+python tests/correctness.py --community
+```
+
+The SQL test loads the module from `build/release/extension/dejaduck/` directly. The Python check exercises that same module against DuckLake, including reuse after a filter change and invalidation after a write.
+
 ### What to look for
 
 The demo opts in for one table and lowers the row threshold for a four-row example.
