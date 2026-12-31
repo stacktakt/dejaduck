@@ -1,15 +1,16 @@
-# First dashboard load with published DuckLake summaries
+# 62× faster dashboard loads with DejaDuck
 
-After preparing five DuckLake summaries, the median first load of our 26-chart dashboard fell from **14,573 ms to 236 ms (62×)** on stock DuckDB 2.0.1. Median refresh time fell from **8,787 ms to 50 ms (175×)** on the same instance and snapshot.
+Our DuckLake dashboard opened in **236 ms** once the totals were ready. The same SQL took **14,573 ms** on stock DuckDB 2.0.1 without DejaDuck. For example, DejaDuck counted on-time and late shipments in advance so both charts could reuse the totals.
 
-Preparation averaged **16,810 ms**. Including that work, stock DuckDB was faster on average for one fresh load. By the second fresh load on the same snapshot, DejaDuck saved time on all four workers.
+| Median time | Stock DuckDB | With DejaDuck | Faster |
+|---|---:|---:|---:|
+| First load after preparation | 14,573 ms | 236 ms | **62×** |
+| Refresh | 8,787 ms | 50 ms | **175×** |
+| Counting late shipments | 1,161 ms | 6 ms | **191×** |
 
-| Dashboard | Stock median | DejaDuck median | Stock p95 | DejaDuck p95 |
-|---|---:|---:|---:|---:|
-| First load after preparation | 14,573 ms | 236 ms | 16,016 ms | 248 ms |
-| Immediate refresh | 8,787 ms | 50 ms | 9,166 ms | 57 ms |
+Preparing the totals took **16,810 ms** on average. Including that time, stock DuckDB was quicker for one visit. **DejaDuck saved time by the second load on the same data.**
 
-The publisher groups shipments by region and delivery status. Both the on-time and late shipment charts can reuse those counts without changing their SQL. The late shipment query on the delivery page took a median **1,161 ms on stock and 6 ms with DejaDuck** during first load. This timing is part of the dashboard and includes contention from the other pages.
+The late shipment query is part of the first load. It ran alongside the other dashboard pages. Refresh used the same instance and snapshot. Each speedup divides the two unrounded median times.
 
 [View the graphic](dashboard.png) · [Enable summaries](../../../docs/summaries.md) · [Inspect the measured source](https://github.com/stacktakt/dejaduck/tree/e9653546c5d703696585bb26abcd093b075873e2)
 
@@ -27,7 +28,10 @@ First loads read a median 1.36 GB from S3 with stock DuckDB and 0.76 MB with Dej
 
 ## What we measured
 
-- Four Linux AMD64 CodeBuild medium workers in us-west-2 each generated 100M synthetic order lines and 25M shipments on Amazon S3. Each had its own local DuckLake metadata catalog. Each ran five paired trials with alternating order, ten pairs per starting configuration.
+- The dashboard has 26 charts across four pages. Some charts ask the same question, so there are 20 distinct SQL statements. The writer stores five sets of grouped totals in DuckLake for those statements to reuse.
+- We compared the same dashboard with and without DejaDuck 20 times. Each configuration ran first in half of the pairs to balance the effect of run order.
+- Four Linux AMD64 CodeBuild medium workers in us-west-2 each ran five pairs on 100M synthetic order lines and 25M shipments on Amazon S3 with their own local DuckLake metadata catalog.
+- First-load p95 was 16,016 ms on stock DuckDB and 248 ms with DejaDuck. Refresh p95 was 9,166 ms and 57 ms respectively.
 - Both arms used the stock Python wheel for DuckDB 2.0.1, revision `8d78114e90`, DuckLake `08089b16dc`, two engine threads, a 4 GB memory setting and the external file cache. Only the candidate loaded the development extension. Both read the same post-publication snapshot. The stock arm ran the original SQL on the source tables.
 - Each arm started a fresh process and attached the lake before the first-load timer. The timer included four concurrent readers, transaction setup, a one-row fact probe per page, execution, fetching, typed fingerprints and commit. Refresh immediately repeated the SQL in that instance. Timings exclude process startup, extension loading, attach and separate plan checks. Upstream caches could be warm.
 - All 20 distinct statements could use the five predefined summaries in a separate EXPLAIN check. This workload measures a covered dashboard. It does not estimate performance for arbitrary SQL. The feature is opt-in and unreleased. See the [security requirements](../../../SECURITY.md).

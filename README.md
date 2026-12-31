@@ -35,15 +35,21 @@ Reuse starts off. To try it on synthetic data, run [demo.sql](https://github.com
 
 The signing key is specific to v0.1.0. Future releases use a separate repository name, URL and key. This release does not require a StackTakt account.
 
-## How long does a dashboard take?
+## 62× faster dashboard loads with DejaDuck
 
 **[Published summaries](docs/summaries.md) · experimental source build**
 
-After preparing five DuckLake summaries, the median first load of our 26-chart dashboard fell from **14,573 ms to 236 ms (62×)** on stock DuckDB 2.0.1. Median refresh time fell from **8,787 ms to 50 ms (175×)** on the same instance and snapshot.
+Our DuckLake dashboard opened in **236 ms** once the totals were ready. The same SQL took **14,573 ms** on stock DuckDB 2.0.1 without DejaDuck. For example, DejaDuck counted on-time and late shipments in advance so both charts could reuse the totals.
 
-Preparation averaged **16,810 ms**. Including that work, stock DuckDB was faster on average for one fresh load. By the second fresh load on the same snapshot, DejaDuck saved time on all four workers.
+| Median time | Stock DuckDB | With DejaDuck | Faster |
+|---|---:|---:|---:|
+| First load after preparation | 14,573 ms | 236 ms | **62×** |
+| Refresh | 8,787 ms | 50 ms | **175×** |
+| Counting late shipments | 1,161 ms | 6 ms | **191×** |
 
-We tested 100M synthetic order lines and 25M shipments on Amazon S3. All 1,040 paired chart results matched. [See the 20 pairs, preparation costs, graphic and reproduction steps](benchmark/results/published/README.md).
+Preparing the totals took **16,810 ms** on average. Including that time, stock DuckDB was quicker for one visit. **DejaDuck saved time by the second load on the same data.**
+
+Every chart matched stock DuckDB in our test with synthetic data on Amazon S3. [See the graphic, benchmark details and reproduction steps](benchmark/results/published/README.md).
 
 This option is off by default. A trusted writer publishes grouped totals for a specific snapshot. Dashboard SQL stays the same. The signed v0.1.0 package only reuses work in memory.
 
