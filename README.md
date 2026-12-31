@@ -35,6 +35,14 @@ Reuse starts off. To try it on synthetic data, run [demo.sql](https://github.com
 
 The signing key is specific to v0.1.0. Future releases use a separate repository name, URL and key. This release does not require a StackTakt account.
 
+## How long does a dashboard take?
+
+**Released v0.1.0** reuses work on the same DuckLake snapshot. In the [original 100M-row S3 study](VALIDATION.md), the pre-release build cut mean immediate refresh time from 9.56 s to 52 ms. Mean first load went from 15.18 s to 13.71 s.
+
+**Research prototype** on a fresh instance cut median first load from **15.03 s to 251 ms** with the same dashboard SQL. It read 0.76 MB from S3 instead of 1.36 GB. Five summaries took 17.78 s on average to build ahead of time. That investment pays off when several fresh readers use the same snapshot. The install above provides v0.1.0. The prototype requires an experimental report runner and engine build.
+
+[See the paired timings, graphic and verification script](benchmark/results/prototype/README.md). The two studies used different runners and statistics. Each compares its build with stock DuckDB on the same workload.
+
 ## Validation
 
 [Read the evidence](VALIDATION.md) or run `python3 benchmark/verify_evidence.py` from the repository root. The offline checker reads the saved measurements and needs only the Python standard library. For a new comparison, follow the [reproduction guide](benchmark/README.md).
