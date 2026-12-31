@@ -1,0 +1,24 @@
+{
+  "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+  "engine": "2.0.1",
+  "seed": 104729,
+  "unique_sql": 2400,
+  "states": 6,
+  "matches": 4800,
+  "mismatches": 0,
+  "counters": {
+    "comparisons": 4800,
+    "previous_fallback_sql": 300,
+    "sql_with_events": 2137,
+    "repeat_hits": 2134
+  },
+  "events": {
+    "exact_fill": 1736,
+    "exact_hit": 1736,
+    "fill": 503,
+    "exact_skip": 610,
+    "hit": 185,
+    "rollup_hit": 1167
+  },
+  "seconds": 172.93376168100076
+}

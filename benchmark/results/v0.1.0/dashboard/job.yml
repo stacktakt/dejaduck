@@ -1,0 +1,13 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - "python -m pip install --disable-pip-version-check -q --only-binary=:all: duckdb==2.0.1 boto3"
+  build:
+    commands:
+      - "python -c \"import boto3,os;boto3.client('s3').download_file(os.environ['FIXTURES'],'runs/'+os.environ['SOURCE_KEY'],'input.zip')\""
+      - "echo \"$SOURCE_SHA  input.zip\" | sha256sum -c -"
+      - "python -m zipfile -e input.zip ."
+      - "python -u verify.py"

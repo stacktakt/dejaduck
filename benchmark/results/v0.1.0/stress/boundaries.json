@@ -1,0 +1,514 @@
+{
+  "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+  "engine": "2.0.1",
+  "cases": [
+    {
+      "name": "join",
+      "sql": "SELECT d.label,COUNT(DISTINCT e.amt) AS buyers FROM sales.events e JOIN sales.dimension d ON e.grp=d.id GROUP BY 1 ORDER BY 1",
+      "expected": "exact_hit",
+      "stock": "400279d96a3fc94c4e30beb2b96f23c0b9c7ee69a6b4c0c642b33ec33e3bc0e4",
+      "first": "400279d96a3fc94c4e30beb2b96f23c0b9c7ee69a6b4c0c642b33ec33e3bc0e4",
+      "repeat": "400279d96a3fc94c4e30beb2b96f23c0b9c7ee69a6b4c0c642b33ec33e3bc0e4",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 3
+    },
+    {
+      "name": "join_unapproved",
+      "sql": "SELECT d.label,COUNT(DISTINCT e.amt) AS buyers FROM sales.events e JOIN sales.dimension d ON e.grp=d.id GROUP BY 1 ORDER BY 1",
+      "expected": "none",
+      "stock": "400279d96a3fc94c4e30beb2b96f23c0b9c7ee69a6b4c0c642b33ec33e3bc0e4",
+      "first": "400279d96a3fc94c4e30beb2b96f23c0b9c7ee69a6b4c0c642b33ec33e3bc0e4",
+      "repeat": "400279d96a3fc94c4e30beb2b96f23c0b9c7ee69a6b4c0c642b33ec33e3bc0e4",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 3
+    },
+    {
+      "name": "dimension_write",
+      "sql": "SELECT d.label,COUNT(DISTINCT e.amt) AS buyers FROM sales.events e JOIN sales.dimension d ON e.grp=d.id GROUP BY 1 ORDER BY 1",
+      "expected": "exact_hit",
+      "stock": "fad487871b6770d1bdb472ad390b4d2a69db568b0e35126dc9daac3e3ebbcbe2",
+      "first": "fad487871b6770d1bdb472ad390b4d2a69db568b0e35126dc9daac3e3ebbcbe2",
+      "repeat": "fad487871b6770d1bdb472ad390b4d2a69db568b0e35126dc9daac3e3ebbcbe2",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 3
+    },
+    {
+      "name": "local_write",
+      "sql": "SELECT d.label,COUNT(DISTINCT e.amt) AS buyers FROM sales.events e JOIN sales.dimension d ON e.grp=d.id GROUP BY 1 ORDER BY 1",
+      "expected": "none",
+      "stock": "ba88c9e1373bad07e8cf542b7649961c9bfe769b25fa29a3aaa3bf67a5416b28",
+      "first": "ba88c9e1373bad07e8cf542b7649961c9bfe769b25fa29a3aaa3bf67a5416b28",
+      "repeat": "ba88c9e1373bad07e8cf542b7649961c9bfe769b25fa29a3aaa3bf67a5416b28",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 2
+    },
+    {
+      "name": "rollback",
+      "sql": "SELECT d.label,COUNT(DISTINCT e.amt) AS buyers FROM sales.events e JOIN sales.dimension d ON e.grp=d.id GROUP BY 1 ORDER BY 1",
+      "expected": "exact_hit",
+      "stock": "fad487871b6770d1bdb472ad390b4d2a69db568b0e35126dc9daac3e3ebbcbe2",
+      "first": "fad487871b6770d1bdb472ad390b4d2a69db568b0e35126dc9daac3e3ebbcbe2",
+      "repeat": "fad487871b6770d1bdb472ad390b4d2a69db568b0e35126dc9daac3e3ebbcbe2",
+      "events": [
+        [
+          "exact_hit"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 3
+    },
+    {
+      "name": "session_time",
+      "sql": "SELECT current_date, MAX(amt) FROM sales.events",
+      "expected": "none",
+      "stock": "6ee60b1189d54c56e799494039503f3bce4855976b56667747f3f94d01b49296",
+      "first": "6ee60b1189d54c56e799494039503f3bce4855976b56667747f3f94d01b49296",
+      "repeat": "6ee60b1189d54c56e799494039503f3bce4855976b56667747f3f94d01b49296",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "view",
+      "sql": "SELECT MAX(amt) FROM sales.v",
+      "expected": "none",
+      "stock": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "first": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "repeat": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "parameter",
+      "sql": "SELECT COUNT(DISTINCT amt) FROM sales.events WHERE id<?",
+      "expected": "none",
+      "stock": "0ddc50cb4cc5780697c1a9113ab456929789f243685f23908d07663e2ab7b47e",
+      "first": "0ddc50cb4cc5780697c1a9113ab456929789f243685f23908d07663e2ab7b47e",
+      "repeat": "0ddc50cb4cc5780697c1a9113ab456929789f243685f23908d07663e2ab7b47e",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "parameter_changed",
+      "sql": "SELECT COUNT(DISTINCT amt) FROM sales.events WHERE id<?",
+      "expected": "none",
+      "stock": "4f73a56c5f7faada9156c85f5c11a5f2c7ea608ba1930182e52be204d43d2f7f",
+      "first": "4f73a56c5f7faada9156c85f5c11a5f2c7ea608ba1930182e52be204d43d2f7f",
+      "repeat": "4f73a56c5f7faada9156c85f5c11a5f2c7ea608ba1930182e52be204d43d2f7f",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "prepared_limit",
+      "sql": "SELECT grp,MAX(amt) FROM sales.events GROUP BY 1 LIMIT 1",
+      "expected": "none",
+      "stock": "b01e56c17edfec38286945c0a0fc922a34cd7c38eb2a2a27c8c6e337baa994fe",
+      "first": "b01e56c17edfec38286945c0a0fc922a34cd7c38eb2a2a27c8c6e337baa994fe",
+      "repeat": "b01e56c17edfec38286945c0a0fc922a34cd7c38eb2a2a27c8c6e337baa994fe",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "group_filtered",
+      "sql": "SELECT grp,COUNT(*) AS n FROM sales.events WHERE grp=1 GROUP BY 1 ORDER BY 1",
+      "expected": "exact_hit",
+      "stock": "a338efb508c4ceca01953fc8e397d62e086179aaf0cb5bb44dbee814a5c0601e",
+      "first": "a338efb508c4ceca01953fc8e397d62e086179aaf0cb5bb44dbee814a5c0601e",
+      "repeat": "a338efb508c4ceca01953fc8e397d62e086179aaf0cb5bb44dbee814a5c0601e",
+      "events": [
+        [
+          "fill",
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "group_filtered_changed",
+      "sql": "SELECT grp,COUNT(*) AS n FROM sales.events WHERE grp=2 GROUP BY 1 ORDER BY 1",
+      "expected": "exact_hit",
+      "stock": "1b224e43ed74e328b9f5fa378b4f62fe43203069fbdbb933fc5d9af55df9bb5d",
+      "first": "1b224e43ed74e328b9f5fa378b4f62fe43203069fbdbb933fc5d9af55df9bb5d",
+      "repeat": "1b224e43ed74e328b9f5fa378b4f62fe43203069fbdbb933fc5d9af55df9bb5d",
+      "events": [
+        [
+          "hit",
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "all_null",
+      "sql": "SELECT MAX(amount) FROM sales.nulls",
+      "expected": "exact_hit",
+      "stock": "c2ad4042766fa9775a50b53ca1f1c3b6ec4f0d1482513bf0fd00d5a1a5067ca3",
+      "first": "c2ad4042766fa9775a50b53ca1f1c3b6ec4f0d1482513bf0fd00d5a1a5067ca3",
+      "repeat": "c2ad4042766fa9775a50b53ca1f1c3b6ec4f0d1482513bf0fd00d5a1a5067ca3",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "empty",
+      "sql": "SELECT grp,COUNT(DISTINCT amt) FROM sales.events WHERE id<0 GROUP BY 1 ORDER BY 1",
+      "expected": "exact_hit",
+      "stock": "d49b42a3d475193e7b87a95c59329c5028321348b4221c39064f586b4b182494",
+      "first": "d49b42a3d475193e7b87a95c59329c5028321348b4221c39064f586b4b182494",
+      "repeat": "d49b42a3d475193e7b87a95c59329c5028321348b4221c39064f586b4b182494",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 0
+    },
+    {
+      "name": "empty_aggregate",
+      "sql": "SELECT MAX(amt) FROM sales.empty",
+      "expected": "exact_hit",
+      "stock": "5ca2d88975a799c8bd4b373a57a62be6d84d74649fbb09c0abfcadeb874de28a",
+      "first": "5ca2d88975a799c8bd4b373a57a62be6d84d74649fbb09c0abfcadeb874de28a",
+      "repeat": "5ca2d88975a799c8bd4b373a57a62be6d84d74649fbb09c0abfcadeb874de28a",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "too_wide",
+      "sql": "SELECT MAX(v) FROM sales.huge",
+      "expected": "skip",
+      "stock": "b393621ff8c5043ecdccbebcfd05733197ce41af415137ed5b77a38083816b2c",
+      "first": "b393621ff8c5043ecdccbebcfd05733197ce41af415137ed5b77a38083816b2c",
+      "repeat": "b393621ff8c5043ecdccbebcfd05733197ce41af415137ed5b77a38083816b2c",
+      "events": [
+        [
+          "exact_skip"
+        ],
+        [
+          "exact_skip"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "too_many",
+      "sql": "SELECT id%1001 AS k,MAX(amt) FROM sales.events GROUP BY 1 ORDER BY 1",
+      "expected": "skip",
+      "stock": "017b5285c414552a291371d24c6712f90b44eb7938437a767e8a89e74faac3fd",
+      "first": "017b5285c414552a291371d24c6712f90b44eb7938437a767e8a89e74faac3fd",
+      "repeat": "017b5285c414552a291371d24c6712f90b44eb7938437a767e8a89e74faac3fd",
+      "events": [
+        [
+          "exact_skip"
+        ],
+        [
+          "exact_skip"
+        ]
+      ],
+      "rows": 1001
+    },
+    {
+      "name": "window",
+      "sql": "SELECT grp,MAX(amt),row_number() OVER (ORDER BY grp) AS k FROM sales.events GROUP BY 1 ORDER BY 1",
+      "expected": "none",
+      "stock": "2aef03caaf3bdfd408c69d22f0b68e620f8d8a599545af5ddb95e0d2e596bbe1",
+      "first": "2aef03caaf3bdfd408c69d22f0b68e620f8d8a599545af5ddb95e0d2e596bbe1",
+      "repeat": "2aef03caaf3bdfd408c69d22f0b68e620f8d8a599545af5ddb95e0d2e596bbe1",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 3
+    },
+    {
+      "name": "limit",
+      "sql": "SELECT grp,MAX(amt) FROM sales.events GROUP BY 1 ORDER BY 2 DESC,1 LIMIT 2",
+      "expected": "exact_hit",
+      "stock": "2173ab8f0b2e41f2b935cc1483a330e5fe344aa2c40d6c532d8332c83e630030",
+      "first": "2173ab8f0b2e41f2b935cc1483a330e5fe344aa2c40d6c532d8332c83e630030",
+      "repeat": "2173ab8f0b2e41f2b935cc1483a330e5fe344aa2c40d6c532d8332c83e630030",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 2
+    },
+    {
+      "name": "cte",
+      "sql": "WITH t AS (SELECT grp, MAX(amt) AS x FROM sales.events GROUP BY 1) SELECT MIN(x) FROM t",
+      "expected": "exact_hit",
+      "stock": "68201595582a550ca1c5bad4c47694f893d1008a032950642c73ab184cce5d39",
+      "first": "68201595582a550ca1c5bad4c47694f893d1008a032950642c73ab184cce5d39",
+      "repeat": "68201595582a550ca1c5bad4c47694f893d1008a032950642c73ab184cce5d39",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "comments",
+      "sql": "/* widget */ SELECT MAX(amt) FROM sales.events;",
+      "expected": "exact_hit",
+      "stock": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "first": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "repeat": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "mixed_division",
+      "sql": "SELECT MAX(amt) / 5 FROM sales.events",
+      "expected": "exact_hit",
+      "stock": "f3efee3c1c285c9971506ca7c900d65d270e0fdc0ed16b264cc9afd80870faeb",
+      "first": "f3efee3c1c285c9971506ca7c900d65d270e0fdc0ed16b264cc9afd80870faeb",
+      "repeat": "f3efee3c1c285c9971506ca7c900d65d270e0fdc0ed16b264cc9afd80870faeb",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "division_setting",
+      "sql": "SELECT MAX(amt) / 5 FROM sales.events",
+      "expected": "exact_hit",
+      "stock": "d8f9ff3c78f9d12326befdcf0a7bf35b2029a9b28b856a309eca24fc78b9f41a",
+      "first": "d8f9ff3c78f9d12326befdcf0a7bf35b2029a9b28b856a309eca24fc78b9f41a",
+      "repeat": "d8f9ff3c78f9d12326befdcf0a7bf35b2029a9b28b856a309eca24fc78b9f41a",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "prepared_shadow",
+      "sql": "SELECT MAX(amt) FROM sales.events",
+      "expected": "exact_hit",
+      "stock": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "first": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "repeat": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "shadowed",
+      "sql": "SELECT MAX(amt) FROM sales.events",
+      "expected": "none",
+      "stock": "4fe0bb9af727674890110ecc04cf000a8c82e186f47ef9fb65b2f8d884430aaa",
+      "first": "4fe0bb9af727674890110ecc04cf000a8c82e186f47ef9fb65b2f8d884430aaa",
+      "repeat": "4fe0bb9af727674890110ecc04cf000a8c82e186f47ef9fb65b2f8d884430aaa",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "unshadowed",
+      "sql": "SELECT MAX(amt) FROM sales.events",
+      "expected": "exact_hit",
+      "stock": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "first": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "repeat": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "events": [
+        [
+          "exact_hit"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "small_memory",
+      "sql": "SELECT MAX(amt) FROM sales.events",
+      "expected": "none",
+      "stock": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "first": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "repeat": "02571e4ef136f9f0b814347cf1cd31bea0d0076ec31f7e74d794b63eb9468da4",
+      "events": [
+        [],
+        []
+      ],
+      "rows": 1
+    },
+    {
+      "name": "volatile",
+      "sql": "SELECT MAX(amt),random() FROM sales.events",
+      "events": [
+        [],
+        []
+      ],
+      "changed": true
+    },
+    {
+      "name": "unstable",
+      "sql": "SELECT MAX(amt),current_timestamp FROM sales.events",
+      "events": [
+        [],
+        []
+      ],
+      "changed": true
+    },
+    {
+      "name": "retry0",
+      "sql": "SELECT COUNT(DISTINCT k % 49999) FROM sales.dense /* run 0 */",
+      "expected": "exact_hit",
+      "stock": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "first": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "repeat": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "retry1",
+      "sql": "SELECT COUNT(DISTINCT k % 49999) FROM sales.dense /* run 1 */",
+      "expected": "exact_hit",
+      "stock": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "first": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "repeat": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "retry2",
+      "sql": "SELECT COUNT(DISTINCT k % 49999) FROM sales.dense /* run 2 */",
+      "expected": "exact_hit",
+      "stock": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "first": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "repeat": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    },
+    {
+      "name": "retry3",
+      "sql": "SELECT COUNT(DISTINCT k % 49999) FROM sales.dense /* run 3 */",
+      "expected": "exact_hit",
+      "stock": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "first": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "repeat": "627f52fb89dc1bd9e9f1b58c90612f1031d901bd6f48df3783dd888a9ecd2eea",
+      "events": [
+        [
+          "exact_fill"
+        ],
+        [
+          "exact_hit"
+        ]
+      ],
+      "rows": 1
+    }
+  ],
+  "cancellations": 4
+}

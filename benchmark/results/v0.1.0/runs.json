@@ -1,0 +1,275 @@
+{
+  "100mcontrast": {
+    "case": "contrast",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "75b600e795065c535864dc44f50a25c82d52a9d6b4c9cba183a14cc73ec50b44",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 100000000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "dbe43b35815921e3d0eb15af893c86d17cbd1812fef05f6720e77218fcbea16b"
+  },
+  "100mmain": {
+    "case": "main",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "75b600e795065c535864dc44f50a25c82d52a9d6b4c9cba183a14cc73ec50b44",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 100000000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "d8c5cdb0c0374ab550007ca909795e172ec22d1fbbf13c1451c89db8aca43561"
+  },
+  "10m": {
+    "case": "all",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "75b600e795065c535864dc44f50a25c82d52a9d6b4c9cba183a14cc73ec50b44",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 10000000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "d14e45913dfb6ceace5405e706f896c4afe7af574bf443868d0f3caa1e2f9cb2"
+  },
+  "250mcontrast": {
+    "case": "contrast",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "75b600e795065c535864dc44f50a25c82d52a9d6b4c9cba183a14cc73ec50b44",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 250000000,
+    "reps": 2,
+    "remote": true,
+    "source_sha256": "7196631f7a93dcda4803c30b251883914eddc7fba36a66e8495616b9c2749cf4"
+  },
+  "250mmain": {
+    "case": "main",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "75b600e795065c535864dc44f50a25c82d52a9d6b4c9cba183a14cc73ec50b44",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 250000000,
+    "reps": 2,
+    "remote": true,
+    "source_sha256": "2b71f34392ee762d47cc55a8066a7945783fbc7acb2006aed2e26c87722bd880"
+  },
+  "60k": {
+    "case": "all",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "75b600e795065c535864dc44f50a25c82d52a9d6b4c9cba183a14cc73ec50b44",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 60000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "5ff6f3482a4f1e406da34a6825075c5d85f935bf79849724e78972d563c4498e"
+  },
+  "bi": {
+    "remote": true,
+    "engine": "2.0.1",
+    "pins": {
+      "expanded": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+      "shared": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a"
+    },
+    "inputs": {
+      "bi.sql": "2b3bec131c09606f790fe3883252374a4942d5643053890c72ed41e46b2507fe",
+      "slices.sql": "d322335424c3f3b4af68c1ac22896098ba5de2998a1e2e9d76a64dc83118bfca",
+      "fixture.sql": "0cbd6bf30de588ae0b5647e846d0b11e6c052116948031e3e656d7e8fcd975d9",
+      "verify.py": "224109e0ef017686a383d78906ba0ffa11c3dbc55223850e7995c734a69d7073",
+      "pins.json": "8d80fdd8fdf1e210370f596c55a8a765983185051661d606d1618b1bd3750939"
+    },
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "binary": "b225dcb068029112dd164ad45fe9612a58346acda0854f7df168c844590d892a",
+    "case": "bi",
+    "source_sha256": "582e00e5c900eca30d5ce252af014bbf21b75b2bbda377a8c17ba481f0f46f7c"
+  },
+  "worker0": {
+    "case": "main",
+    "offset": 0,
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "71fd0ad741456703a4a7ce3f8ff35cc6215a2e739eec7e7c4835be4d217fcfa9",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 100000000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "f9aa1be7ece10f42fa425eaab265ffad6db4b813850ceebbca350f8cc90111d5"
+  },
+  "worker1": {
+    "case": "main",
+    "offset": 1,
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "71fd0ad741456703a4a7ce3f8ff35cc6215a2e739eec7e7c4835be4d217fcfa9",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 100000000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "2062c055e862bb54b685b35addbc70c89e7f5e1ca5b64989cbc5dff19210739f"
+  },
+  "worker2": {
+    "case": "main",
+    "offset": 2,
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8488C",
+    "previous": "5257329e5ae115246eb19141a89e7918b8dd63f98159aef2382e59b96d1216ef",
+    "engine": "2.0.1",
+    "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+    "versions": {
+      "aws": "9ba41b09a0",
+      "core_functions": "v2.0.1",
+      "ducklake": "08089b16dc",
+      "httpfs": "f71cfdb4bf",
+      "icu": "v2.0.1",
+      "json": "v2.0.1",
+      "parquet": "v2.0.1"
+    },
+    "inputs": {
+      "verify.py": "71fd0ad741456703a4a7ce3f8ff35cc6215a2e739eec7e7c4835be4d217fcfa9",
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "pages.json": "4939efa557bbd5f4621baf28738063500b4d5ed865c039d3d9b09ccd19290fc8",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389"
+    },
+    "lines": 100000000,
+    "reps": 4,
+    "remote": true,
+    "source_sha256": "4e2d7af21dc7d86ee063b15a80fd865b208bbeb16ca67eb25e42b7fabbcf75fb"
+  }
+}

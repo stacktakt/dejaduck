@@ -1,0 +1,1 @@
+duckdb_extension_load(stacktakt_optimizer SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})

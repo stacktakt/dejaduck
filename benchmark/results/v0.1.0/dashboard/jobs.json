@@ -1,0 +1,56 @@
+[
+  {
+    "name": "250mcontrast",
+    "CASE": "contrast",
+    "LINES": "250000000",
+    "REPS": 2,
+    "WIDTHS": "4",
+    "CACHE": 1,
+    "timeout_minutes": 25
+  },
+  {
+    "name": "100mcontrast",
+    "CASE": "contrast",
+    "LINES": "100000000",
+    "REPS": 4,
+    "WIDTHS": "4",
+    "CACHE": 1,
+    "timeout_minutes": 25
+  },
+  {
+    "name": "250mmain",
+    "CASE": "main",
+    "LINES": "250000000",
+    "REPS": 2,
+    "WIDTHS": "4",
+    "CACHE": 1,
+    "timeout_minutes": 22
+  },
+  {
+    "name": "100mmain",
+    "CASE": "main",
+    "LINES": "100000000",
+    "REPS": 4,
+    "WIDTHS": "4",
+    "CACHE": 1,
+    "timeout_minutes": 19
+  },
+  {
+    "name": "10m",
+    "CASE": "all",
+    "LINES": "10000000",
+    "REPS": 4,
+    "WIDTHS": "4",
+    "CACHE": 1,
+    "timeout_minutes": 12
+  },
+  {
+    "name": "60k",
+    "CASE": "all",
+    "LINES": "60000",
+    "REPS": 4,
+    "WIDTHS": "4",
+    "CACHE": 1,
+    "timeout_minutes": 8
+  }
+]

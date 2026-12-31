@@ -1,0 +1,82 @@
+{
+  "suite": "clickbench",
+  "generator_version": null,
+  "inputs": {
+    "1": "7412de9d0a7fa51f232f175eb01e04a73785090c2894dd306ac1b6e4ea5e4fb8",
+    "2": "0b954a25b966999f51ab9879b1d64c1abe443f30ad8302cb37ff525c4296daee",
+    "3": "4f0a83e44df82cac3c0f2fc6ac84a79136404ec6f509c528eb399c81b6784089",
+    "4": "94fcadd8f43c74fae381e941d388765b0831db04f834bba7d29772744119d3c4",
+    "5": "f08d52380a0e521591828b758874e2eb73965a98a7283bbbad7a8c5c0b0f6d1a",
+    "6": "97a507d4fd581b2948c05056256da098569a96999864e4b283ca80176c91aa8a",
+    "7": "4d3c90aa8ef032c018cfa8a0a5141c1e34c9353169e49982b7db06b0447c03b6",
+    "8": "8e005cb0f598476fb343a88c7f21aa59a50a0b1f40df5656d1cd3631ea611ec6",
+    "9": "6df1314fd14204a7d30f1e2477f7961a2522f3fff949ddd9c63b01667a02b881",
+    "10": "1d926dc106c7c8b97f2f18bb4ffc6e2c2eddb49cd9f7fe7388110d45dbaccd72",
+    "11": "3466c76d1bc529188c0f92081709c19d24785b0eecf4b1f67524721f3e6219b2",
+    "12": "cc9256e7e5ca07318a7562dbe2adae4c57f9b322aa8c696c9c64d8f02bd62701",
+    "13": "9ed884e06110bf4073c446d66f998791f10a351ff9dbcd89d9aa43bcf7cadc68",
+    "14": "862c4315ee7b469cc441e233bf5c7e538fd8595ccbe741636a7e7cb11de35895",
+    "15": "21f4e918643f952dfc23cb2413edceed988cd1a3c4b6d3d8b7c8b0adf456cf47",
+    "16": "a2511c640a5c2d2693b705ac28b08896e1f9e06dd6697e4f2a9b5d0e270c0d2c",
+    "17": "93449e58f04fa9b0b65559f4808d4f76a9dacde93cf57267475b1a0ed1b3c8ef",
+    "18": "a794a1834894a8634dec53076578c67070fdb2a475fea6127ba4e0ab32dc2817",
+    "19": "beb03b125b8ab7f6caa1f0611cb6948cf469373265d08d10424970184af351d1",
+    "20": "f31258287e523d8f99728196d416e84b1fffa3ba55674bcbcaa368acbeebe96a",
+    "21": "03f6f2ed644d68a241a777535331b60735ea4109e03a5c3ac7d17481cf81a004",
+    "22": "da76d5dbccea5ea39ae4a58e0f77510f512d777c1542ef9705226ea24805e978",
+    "23": "3ee5b50515692a5773d67ca98eb5698f7abda8878fbb8494fe2b7340b3c6cb3e",
+    "24": "4f32584ea081100ce9ee58193d62ce1a128b3be34a43ba3a12028b52aec4e3ac",
+    "25": "7d1413e4d2dd07e409f909b91266b72b536a6bc81e47ebbde0b9255347153d61",
+    "26": "84a44a78b7c5ef6d7ee87bcb4aded0ff34108b5f3752871169561af2fd304cf9",
+    "27": "8c56a9f793fb96e14ea1e76fbacbd6680f267291779576c46c9b2b19a75228e7",
+    "28": "fd12bf0b7528b94af179e65bb2108ff3ab64082df7e065935763db30f2644111",
+    "29": "4ee16102e16da9236fef04adde5329d0297ad883eed89eaf0192e99c677a7811",
+    "30": "5933f7101e8578071f37d78e98374b806079b3ad6dbfc1a1a05d2db029d061e6",
+    "31": "a9a277e2d02a2314b508716d857aa9d02685909272cf2487cf43cfecfa808c4a",
+    "32": "d347d85d9c9ed20c99ab9049e3bc4a560f50ca112e1f38731804dbaa462130d7",
+    "33": "9716e4333d306e28288ae400aa314b7e075ce627be3d54bc256060d1d9da78a5",
+    "34": "77d4a9ab7da740b5c097696f5e89535f2ce7cdacbdfc210cf00d1f5e07e67944",
+    "35": "9d5024bf38e61a674f689a9089ff71647ce82c8211c885014c5e82813a55df40",
+    "36": "b5a6b55cccb5ee22c956d45d8b0530042f8462b307c9e0c78bb9f2382bdc5cb5",
+    "37": "2c45a4e168ff8d1394f52ec0429ddf86ecf6a5cae759a909a93cf80aac6a418d",
+    "38": "19e2ae5be83bbd703cdf64f8e7d2db992d855ce000d423e48cef1fdc0fbd0c43",
+    "39": "fe1335dcf694efc54b37cb3c7971cc4f7271c675ba91d00917a2e4d160d5febf",
+    "40": "afdb8338f83b3c7c391ff7fa51815d9d86850f86d2659a57506eac398a8716bd",
+    "41": "c312c8cc5e8be9c803e96f7025907634b8581be1aa238359a0b208119bb0352b",
+    "42": "adc1cd2fd6cb8359dc7d2798f6cc727d0c10b5d25bcc8a214a53efbd7034b860",
+    "43": "d9af9ee4a20eaa4f26a6a5302716489acb09e0f10ae28267dde085bd681443d7"
+  },
+  "duckdb": "2.0.1",
+  "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+  "previous": null,
+  "fixture": {
+    "inputs": {
+      "create.sql": [
+        "https://raw.githubusercontent.com/ClickHouse/ClickBench/6a24dbfc49a683e588ee3603e7fd02dc91509a69/duckdb/create.sql",
+        "8065807651b163ab7006b8e451d820e2f6ddc757a6c6bd033800fe1dbc3f81e7"
+      ],
+      "queries.sql": [
+        "https://raw.githubusercontent.com/ClickHouse/ClickBench/6a24dbfc49a683e588ee3603e7fd02dc91509a69/duckdb/queries.sql",
+        "274ffe1c4f83baad2fc177bbb6773bbdab0db779faeb2970de8cc531292a5dc6"
+      ],
+      "hits_0.parquet": [
+        "https://datasets.clickhouse.com/hits_compatible/athena_partitioned/hits_0.parquet",
+        "fa134fe101e68324e0de851146fda69624f5cbb707d387141d1c2a88a219a16d"
+      ]
+    },
+    "counts": {
+      "hits": 1000000
+    }
+  },
+  "threads": 1,
+  "memory_limit": "1350MB",
+  "python": "3.12.16",
+  "arch": "x86_64",
+  "scope": "session",
+  "min_rows": {
+    "previous": 100000,
+    "shared": 10000
+  },
+  "snapshot": 1,
+  "ducklake": "08089b16dc"
+}

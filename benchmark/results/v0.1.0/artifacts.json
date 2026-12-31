@@ -1,0 +1,17 @@
+[
+  {
+    "target": "linux_amd64",
+    "stacktakt_optimizer.duckdb_extension": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+    "NOTICES.txt": "119ddbd700faf806eee48869ddbe89555f5b20b388571a6446315035cb08226f"
+  },
+  {
+    "target": "linux_arm64",
+    "stacktakt_optimizer.duckdb_extension": "058707bb7c40abf5b0c48ad7562ce63ab687b49b0ffb31a1120c35fd51c3fdbd",
+    "NOTICES.txt": "119ddbd700faf806eee48869ddbe89555f5b20b388571a6446315035cb08226f"
+  },
+  {
+    "target": "osx_arm64",
+    "stacktakt_optimizer.duckdb_extension": "3b91f5b0448f2e3ce918d607560187ec1056fe14cfd820dda533d37f90b78c94",
+    "NOTICES.txt": "119ddbd700faf806eee48869ddbe89555f5b20b388571a6446315035cb08226f"
+  }
+]

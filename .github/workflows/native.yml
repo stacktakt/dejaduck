@@ -1,0 +1,60 @@
+name: Native builds and correctness
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ['2.0.1']
+        target: [linux_amd64, linux_arm64, osx_arm64]
+        include:
+          - target: linux_amd64
+            os: ubuntu-24.04
+          - target: linux_arm64
+            os: ubuntu-24.04-arm
+          - target: osx_arm64
+            os: macos-15
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install duckdb==${{ matrix.engine }} duckdb-cli==${{ matrix.engine }}
+      - name: Verify saved benchmark results offline
+        run: python benchmark/verify_evidence.py
+      - name: Confirm native platform
+        run: |
+          python -c "import duckdb; assert duckdb.sql('PRAGMA platform').fetchall()[0][0] == '${{ matrix.target }}'"
+          duckdb -no-init -bail -c 'INSTALL ducklake'
+          python tools/build.py
+      - name: Check extension formatting and static analysis
+        if: matrix.target == 'linux_amd64'
+        run: |
+          python -m pip install clang-format==18.1.8 clang-tidy==18.1.8
+          bash tools/lint.sh
+      - run: python tests/correctness.py
+      - run: python tests/isolation.py
+      - run: python tests/hybrid.py
+      - run: python tests/expanded.py
+      - run: python tests/shared.py
+      - run: python tests/adaptive.py
+      - run: python tests/small_snapshot.py
+      - run: python tests/replay.py
+      - run: python tests/review.py
+      - run: python tests/workload.py
+      - if: matrix.target == 'linux_amd64'
+        run: |
+          duckdb -no-init -bail -c 'INSTALL openivm FROM community'
+          python tests/correctness.py --ivm
+      - name: Verify repository install with disposable signing key
+        run: python tests/install.py

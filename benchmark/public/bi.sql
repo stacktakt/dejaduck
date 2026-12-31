@@ -1,0 +1,16 @@
+SELECT "t0"."region" AS "region", SUM("t0"."net_cents") AS "a0" FROM "mart"."sales" AS "t0" GROUP BY "t0"."region" ORDER BY "region";
+SELECT "region", "a0" FROM (SELECT "region", SUM("net_cents") AS "a0" FROM "mart"."sales" GROUP BY "region") AS "MainTable" ORDER BY "a0" DESC, "region" LIMIT 501;
+SELECT "d"."label" AS "segment", SUM("s"."net_cents") AS "net" FROM "mart"."sales" AS "s" LEFT JOIN "mart"."segments" AS "d" ON "s"."segment_id" = "d"."segment_id" GROUP BY "d"."label" ORDER BY "segment";
+SELECT "s"."region", COUNT(DISTINCT "s"."buyer_id") AS "buyers" FROM "mart"."sales" AS "s" WHERE "s"."sold_on" >= DATE '2025-10-01' GROUP BY "s"."region" ORDER BY "s"."region";
+SELECT "sales"."region" AS "Region", SUM("sales"."net_cents") AS "SUM(Net Cents)" FROM "mart"."sales" "sales" GROUP BY 1 ORDER BY 1;
+SELECT DATE_TRUNC('month',"sales"."sold_on") AS "Month", SUM("sales"."net_cents") AS "SUM(Net Cents)" FROM "mart"."sales" "sales" GROUP BY 1 ORDER BY 1;
+SELECT "sales"."region" AS "Region", SUM(CASE WHEN "sales"."delivered" THEN "sales"."net_cents" ELSE 0 END) AS "Delivered Sales" FROM "mart"."sales" "sales" GROUP BY 1 ORDER BY 1;
+SELECT "sales"."region" AS "Region", COUNT("sales"."line_id") AS "CNT(Line Id)" FROM "mart"."sales" "sales" WHERE "sales"."delivered" = TRUE GROUP BY 1 ORDER BY 1;
+SELECT region, SUM(net_cents) AS sales FROM mart.sales GROUP BY region ORDER BY region;
+SELECT region, SUM(net_cents) AS net FROM mart.sales WHERE delivered = TRUE GROUP BY region ORDER BY region;
+SELECT region, SUM(net_cents) AS net FROM mart.sales WHERE delivered = FALSE GROUP BY region ORDER BY region;
+SELECT DATE_TRUNC('month',sold_on) AS month_key, SUM(net_cents) AS sales FROM mart.sales GROUP BY DATE_TRUNC('month',sold_on) ORDER BY month_key;
+SELECT region, SUM(net_cents) AS sales FROM mart.sales WHERE region IN ('area-1','area-2') GROUP BY region ORDER BY region;
+SELECT DATE_TRUNC('week',sold_on) AS week_key, SUM(net_cents) AS sales FROM mart.sales WHERE sold_on BETWEEN DATE '2025-05-01' AND DATE '2025-10-20' GROUP BY 1 ORDER BY 1;
+SELECT region, COUNT(DISTINCT buyer_id) AS buyers FROM mart.sales GROUP BY region ORDER BY region;
+SELECT sku, SUM(net_cents) AS sales FROM mart.sales GROUP BY sku ORDER BY sales DESC, sku ASC LIMIT 10;

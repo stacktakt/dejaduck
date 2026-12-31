@@ -1,0 +1,43 @@
+{
+  "suite": "bi",
+  "generator_version": null,
+  "inputs": {
+    "1": "dd9877ae361b34093e0ec523385542cec770ecf8d20d6f14cd40106b68bf8203",
+    "2": "7558122e5d8bee7eddc95aa13cee75341888b8d11f3292d60d15eff8b3432a83",
+    "3": "99cd001a4e0749b91f47862447ae9675a47b66db789c5d0dbc9398ed100572e4",
+    "4": "56680054bf104d7a33188be45d16dc46b73d5ac3039afc9795775997e2700e56",
+    "5": "7c8406eefc72be09e73b7746a5fb1ade1b9309a576c5bb1ecf03d5ecb0ef78a4",
+    "6": "668ef3864b1ce7a5dcc2f693a36c68499d9e25b4205213b3409d22f779f5eb9d",
+    "7": "1c76f757712a269b01da5bb7779c78e22b166598a28df40d181a175223c8b736",
+    "8": "42e50b11357f42c663921057478429a8d1845362e99e328ebe1cb76d1f97d016",
+    "9": "5d36e5e85661a60e535fe891d99be024b75c6be04c33cdbc6e7143c27bf3c46c",
+    "10": "09c2445e89698011eca9eedd4992b6421e8366415ca615e021b6cabdcde09a61",
+    "11": "45c057717f3bfb14cc86313d071b05980a1a438a5936a4351f52ebe20af15f9c",
+    "12": "afcea1c709fc39d02a902d13e9ae660ef3c463b90631583af21c6bb3e0d5531e",
+    "13": "f3e17789444adfb6cbf0a1383c3b7e7671d7d726454d98d8b1465eb4612a0bb7",
+    "14": "13bdba349fcc446a0fa3dc48d8ed02b1f191286cee52d7f50704ecf5edafbc50",
+    "15": "83abe418583b542e33c23f27e3d99f995e4e09da66f34b5ff8965b157d2a735a",
+    "16": "bac4ddc7c62825fd7cc247d339d33f5bdef0b9f6a8b4c68b94b63c811ae13268"
+  },
+  "duckdb": "2.0.1",
+  "binary": "6786eb5d9557d8b2386bdbe73c6549f5b563d1f72630eaa09774237d0472af95",
+  "previous": null,
+  "fixture": {
+    "generator": "make_bi.py",
+    "counts": {
+      "sales": 1000000,
+      "segments": 12
+    }
+  },
+  "threads": 1,
+  "memory_limit": "1350MB",
+  "python": "3.12.16",
+  "arch": "x86_64",
+  "scope": "session",
+  "min_rows": {
+    "previous": 100000,
+    "shared": 10000
+  },
+  "snapshot": 3,
+  "ducklake": "08089b16dc"
+}
