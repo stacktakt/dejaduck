@@ -69,9 +69,3 @@ jobs:
           path: |
             build/${{ matrix.target }}/dejaduck.duckdb_extension
             build/${{ matrix.target }}/NOTICES.txt
-      - name: Check extension host availability
-        if: github.event_name == 'push' && matrix.target == 'linux_amd64'
-        run: |
-          dig +short NS stacktakt.com
-          dig +short extensions.stacktakt.com
-          curl --silent --show-error --head --max-time 15 https://extensions.stacktakt.com/.well-known/duckdb-extension-repo.json || echo "Extension host not yet reachable"
