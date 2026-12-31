@@ -1,4 +1,7 @@
 build/
+/duckdb
+/extension-ci-tools
+/.cache/clangd/
 dist/
 .venv/
 .env*
