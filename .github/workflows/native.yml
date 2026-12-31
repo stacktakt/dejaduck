@@ -58,3 +58,20 @@ jobs:
           python tests/correctness.py --ivm
       - name: Verify repository install with disposable signing key
         run: python tests/install.py
+      - name: Retain tested release inputs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ matrix.engine }}-${{ matrix.target }}
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+          path: |
+            build/${{ matrix.target }}/dejaduck.duckdb_extension
+            build/${{ matrix.target }}/NOTICES.txt
+      - name: Check extension host availability
+        if: github.event_name == 'push' && matrix.target == 'linux_amd64'
+        run: |
+          dig +short NS stacktakt.com
+          dig +short extensions.stacktakt.com
+          curl --silent --show-error --head --max-time 15 https://extensions.stacktakt.com/.well-known/duckdb-extension-repo.json || echo "Extension host not yet reachable"
