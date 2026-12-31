@@ -43,6 +43,12 @@ The signing key is specific to v0.1.0. Future releases use a separate repository
 
 [See the paired timings, graphic and verification script](benchmark/results/prototype/README.md). The two studies used different runners and statistics. Each compares its build with stock DuckDB on the same workload.
 
+## Which new queries benefit?
+
+In [a separate local prototype study](benchmark/results/adhoc/README.md), four different queries on 2M synthetic sales took **369 ms on stock DuckDB and 114 ms with prepared data** in one session. Building the summaries and processing one correction took 1.91 s. The benefit depends on how often readers can reuse that work.
+
+The prototype accelerated covered filters, inner joins and windows over grouped sales. Detail queries were about even. Across 121 unpartitioned TPC-H and TPC-DS queries, it recorded zero first-pass hits and higher median suite times. These features are experimental and separate from the signed release.
+
 ## Validation
 
 [Read the evidence](VALIDATION.md) or run `python3 benchmark/verify_evidence.py` from the repository root. The offline checker reads the saved measurements and needs only the Python standard library. For a new comparison, follow the [reproduction guide](benchmark/README.md).

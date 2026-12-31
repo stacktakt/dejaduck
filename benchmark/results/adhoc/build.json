@@ -1,0 +1,7 @@
+{
+  "ducklake": "08089b16dc",
+  "platform": "linux_amd64",
+  "duckdb": "2.0.1",
+  "binary": "f18cc25b13fe7b8cda2abcae10791a8adacb194136f7e57dda31e0fcbd4b452a",
+  "openivm": "2a10aef4a4500cfcf9eaa7957b872e3dfaaa92aa8db501bc7c673017468367d2"
+}

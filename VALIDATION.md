@@ -4,6 +4,10 @@ The experimental optimizer reused work most often on dashboard refreshes. On a s
 
 The saved trials predate the rename to `dejaduck`. The archived workers, file names and checksums identify the original binaries. Use the [current runner](benchmark/README.md) to measure a fresh build.
 
+### Later research
+
+The [100M-row S3 prototype](benchmark/results/prototype/README.md) and [local ad hoc SQL study](benchmark/results/adhoc/README.md) have their own controls, costs and verification scripts. The offline checker reports them separately from the v0.1.0 comparisons below.
+
 ## Verify the evidence
 
 From the project root, run the following with Python 3.12. The command works offline, without a compiler, DuckDB or AWS credentials.
