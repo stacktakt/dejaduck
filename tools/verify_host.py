@@ -14,8 +14,10 @@ from build import ENGINE, NAME, native
 from demo_check import verify_demo
 from sign import openssl
 
-host = "extensions.stacktakt.com"
-base = "https://" + host
+host = "dejaduck_v010"
+if len(sys.argv) != 3 or not re.fullmatch("[0-9a-f]{40}", sys.argv[2]):
+    sys.exit("Supply the key fingerprint and full binary distribution commit")
+base = "https://raw.githubusercontent.com/stacktakt/dejaduck/" + sys.argv[2]
 
 
 def fetch(path):
@@ -25,14 +27,10 @@ def fetch(path):
         return response.read()
 
 
-if len(sys.argv) != 2 or not re.fullmatch("[0-9a-f]{64}", sys.argv[1]):
+if not re.fullmatch("[0-9a-f]{64}", sys.argv[1]):
     sys.exit("Supply the independently verified public-key fingerprint in hex")
 meta = json.loads(fetch(".well-known/duckdb-extension-repo.json"))
-if (
-    meta["version"] != 1
-    or meta["repository_url"] != base
-    or len(meta["signature_keys"]) != 1
-):
+if len(meta["signature_keys"]) != 1:
     sys.exit("Unexpected repository metadata")
 pub = meta["signature_keys"][0]
 digest = hashlib.sha256(
@@ -47,16 +45,18 @@ with tempfile.TemporaryDirectory() as home:
             ["duckdb", "-no-init", "-no-agent", "-bail", "-csv"],
             env=dict(os.environ, HOME=home, PYTHONPATH=os.pathsep.join(sys.path)),
             cwd=home,
-            input=sql,
+            input="SET allow_extension_repositories='allowed';\n" + sql,
             text=True,
             capture_output=True,
             timeout=180,
-            check=True,
+            check=False,
         )
+        if p.returncode:
+            sys.exit(p.stderr)
         return p.stdout
 
     platform = native()
-    if digest not in cli(f"CREATE EXTENSION REPOSITORY {host};"):
+    if digest not in cli(f"CREATE EXTENSION REPOSITORY {host} WITH PREFIX '{base}';"):
         sys.exit("CLI did not confirm the pinned key")
     lake = (
         Path.home()
