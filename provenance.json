@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "engine": "v2.0.1",
+  "run": 52904725507,
+  "fingerprint": "04000e7c9b92b213ea074591bffc64d9031f199757f8de879cf44537e6a7470c",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2LmRD6c5pBHS4aUfo+p7\nOFxA0Jv4mgMFEuBzcjpbKUhXhIIcEtRxbSP379kPGRf0QitjuhGjzwt5aVBMgngG\npn8NZu0DX/vL/FAxvxbsh0jzbL1bp2bp25PTNabeWEGz0pClobupdQq0wxaB5K7R\nmfPn6EDDEKur7DTWvEDlMvRZIWIk1NB+ykm6FXp6DMw4zGVdg78x7EjdLNcc1dTd\nm0dnEAB6hplvYcP8Js0JVdRXbjzTZ+FloXsBivcIbaJ9ArIWuWhV6A9zTPffiN/e\nkWceylLESxLtWJW9ubcwXkdgdqHqx4AiXVeNCWTowzv5lJcfLLrHJt7DIh6wDmX4\n/wIDAQAB\n-----END PUBLIC KEY-----\n",
+  "inputs": [
+    {
+      "target": "linux_arm64",
+      "archive": "9ce4d5cf0017f5c8a892424aabb7041891668490ad0f19ebd7864d0c3b0b8e1e",
+      "id": 18304473449,
+      "commit": "4bb7ac213cab80cf630b18efa9d2ee7b0f3e6986",
+      "unsigned": "a939db4c96bad7bddd7418311f5b7d1e99b7a22a1336eedb8e8e5fa0377490f0",
+      "notices": "119ddbd700faf806eee48869ddbe89555f5b20b388571a6446315035cb08226f",
+      "digest": "29234913054985881301a68609f4c9d14e20a5b205b605d1b4159f06fc6beb79",
+      "signature": "LAuv0m7eR/U6s2hjydlgN2JGubjJAlGVYxNZsqSoYQiEzJug47+IxxmR+leTlk7VPFzI5FM6BPXUItkLsJp+dxJYneGJCpERuhvMMsUAFlwVlakMP/3OzeytTHZiakUPHgvntbR1evGhVyw4GKEBn67GYW1S5fh+2qDqFZNDEBmvZAdQSJRAAEaB3YhX15oPaD91Fk+ibeiwpIoj6wrtGC88NeIyPfQg8RdNYKlfJYbEIM60Gl49BOx3e/umLhP8dS0NlNWjgDfESrGgu6loDEVKZSQLSZZc9VOoHhAG+L/fZ7Cce2DePxSgjMLrRchq2J/fKX8F3PR1Px0lfwhzVA==",
+      "signed": "5afc84c59d3f085593fda446e3195f2997d72545831d5ff292fb683ab20c72c1"
+    },
+    {
+      "target": "linux_amd64",
+      "archive": "12bbf286d68e03953845fdd420e4e77566643c6b8f90ee8da8eb75d73d0e581a",
+      "id": 18304294947,
+      "commit": "4bb7ac213cab80cf630b18efa9d2ee7b0f3e6986",
+      "unsigned": "8a36819b1788d976e9312228cfc0523b7571e481a9a1eeba1da13d4dd63ff977",
+      "notices": "119ddbd700faf806eee48869ddbe89555f5b20b388571a6446315035cb08226f",
+      "digest": "b24c7280208a573775c4f5bab1ee5c522937bf970a9c050226e444fd4d1c0bc5",
+      "signature": "gXI02tS5a1gjSlRyrfkw7IskJsdwGUbv1hue+PurFyAx3Aop7T2I6gu1ErPDGNpH/nnWy02Dgj/1ZWJoJ26TyxN1Z9DdZXv3FkpWwPNIrB8O/F3PKDC7FsUCVfm7QP7pJLAht81g6EJnEdeCA/Xx7StJeGTr1OaKarit17zS/zcHUURHBAF8WeCf6w5KUPwW9qH53Fv9jogbnEVfetCw8HC+scrdCNCrIoJmX2gCWaVoYFwKv9vLNBsSicNWaMGA+9fKssix7Br/YkhFUI2OK2Ak4rEudc8epeK1QREZwMUTpAO1nuv1VaZ4LaVKsQvgVCt6gel+YpGfuAIL99E6AA==",
+      "signed": "302b674a156143d1c23c95ef19d056b97505a0365b1880aa91fff19ed28e8658"
+    },
+    {
+      "target": "osx_arm64",
+      "archive": "8548cacdd3bf42adf2a43c037a30790bc110506797bf23fe579719d1e27142c9",
+      "id": 18304009867,
+      "commit": "4bb7ac213cab80cf630b18efa9d2ee7b0f3e6986",
+      "unsigned": "ee0364cd01c286bac31807a564127a0ea09bbd89f108d1b8800e236ff388d2b2",
+      "notices": "119ddbd700faf806eee48869ddbe89555f5b20b388571a6446315035cb08226f",
+      "digest": "bf874cd572390579f4b3064c4f73b1897c71fd0fd711ca9f180d199a5fb94ad1",
+      "signature": "Otc9+zdHWGwi+eG3de4h51TvRVtKUI8avDr7vLgoqSIyLPxIurCruf7CktF7SRM7Ry3eJgRJWBYRxVkYd7bzYHSUN4Xna8fAhwTOYR3GWKfu4N7vKaRq9ci2r2wOJ1awrJ/LR+ZRDdczQ2TzVqs+CXP1QYqyLbnuGqJD5EyfPWeOxESbYYocchbXoL1g0jw3x1lnVkITBuJR4qI39kazZvic7bvt9/9KEiZzZy2gpenECil85Vej3KU87bejQZwwen130q04IDvPSaUAbvoZs7YzjhnqBS7GZJ2bpvyx1mmEilM4KpwSAjsbUvzkFwI9+sMKQ1Oa90C4dfCvAcEP6w==",
+      "signed": "fa384c20680926a591a44b74e8efa55e968cc1df04fed85c946e089f6d0ce73a"
+    }
+  ]
+}
