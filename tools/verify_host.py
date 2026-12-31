@@ -10,11 +10,11 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from build import ENGINE, NAME, native
+from build import ENGINE, NAME, VERSION, native
 from demo_check import verify_demo
 from sign import openssl
 
-host = "dejaduck_v010"
+host = "dejaduck_v" + VERSION.replace(".", "")
 if len(sys.argv) != 3 or not re.fullmatch("[0-9a-f]{40}", sys.argv[2]):
     sys.exit("Supply the key fingerprint and full binary distribution commit")
 base = "https://raw.githubusercontent.com/stacktakt/dejaduck/" + sys.argv[2]

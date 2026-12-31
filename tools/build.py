@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 ENGINE = "v2.0.1"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 NAME = "dejaduck"
 SHA = {
     "linux_amd64": "2d5655fd5948dfb0cd16df5fc8f7cdf0b37948374cf0629af995cf4a5e3a4c82",
