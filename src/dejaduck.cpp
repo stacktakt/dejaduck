@@ -998,6 +998,7 @@ static std::shared_ptr<Entry> rollup(Pool &pool, const string &origin, const Til
 }
 #include "ranked.hpp"
 #include "expanded.hpp"
+#include "summaries.hpp"
 static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &root, bool exact_only = false,
                     bool explain = false) {
 	if (!root || in.context.GetConnectionType() != ConnectionType::USER) {
@@ -1234,7 +1235,8 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 	Spec final = spec;
 	Blocks names;
 	string order, replacement;
-	if (spec.mode != "grouped" && final_shape(s, final, names, order, root->types)) {
+	const bool eligible = spec.mode != "grouped" && final_shape(s, final, names, order, root->types);
+	if (eligible) {
 		final.exact = true;
 		final.settings = settings;
 		string types;
@@ -1267,14 +1269,28 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 			}
 			replacement = s.ToString();
 		} else {
-			if (shared && !spec.histogram) {
+			string summary;
+			if (shared && !spec.histogram && Settings::Get<LockConfigurationSetting>(in.context)) {
+				const auto generation = setting(in.context, "dejaduck_generation");
+				if (!generation.empty()) {
+					if (eligible) {
+						summary = PublishedInput(in.context, *table, t, states, final, generation);
+					}
+					// On a miss preserve the bound scan and its predicate pushdown.
+					// The ordinary final-result observer can still handle this query.
+					if (summary.empty()) {
+						return;
+					}
+				}
+			}
+			if (summary.empty() && shared && !spec.histogram) {
 				spec.slot = rollup(info.grouped, origin, t);
 				if (spec.slot) {
 					spec.rollup = true;
 					spec.row = spec.slot->row_type;
 				}
 			}
-			if (!spec.slot &&
+			if (summary.empty() && !spec.slot &&
 			    !acquire(in.context, spec.histogram ? info.ranges : info.grouped, prefix + KeyPart(source), spec)) {
 				return;
 			}
@@ -1311,7 +1327,10 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 				field->SetAlias(old);
 			}
 			string partial;
-			if (producer) {
+			if (!summary.empty()) {
+				in.optimizer.binder.SetAlwaysRequireRebind();
+				partial = std::move(summary);
+			} else if (producer) {
 				partial = "SELECT item.* FROM (SELECT r AS item, count(*) OVER () AS n FROM (" + source +
 				          ") r) q CROSS JOIN " + snap + " v(ver) WHERE dejaduck_capture(item,n,ver)";
 			} else {
@@ -1501,6 +1520,8 @@ DUCKDB_CPP_EXTENSION_ENTRY(dejaduck, loader) {
 	                          Value("grouped"));
 	config.AddExtensionOption("dejaduck_scope", "off, session or trusted_instance", LogicalType::VARCHAR, Value("off"));
 	config.AddExtensionOption("dejaduck_tables", "Approved low-cardinality sources", LogicalType::VARCHAR, Value(""));
+	config.AddExtensionOption("dejaduck_generation", "Trusted DuckLake summary publication for locked shared mode",
+	                          LogicalType::VARCHAR, Value(""));
 	config.AddExtensionOption("dejaduck_min_rows", "Skip small estimated source scans", LogicalType::UBIGINT,
 	                          Value::UBIGINT(10000));
 	config.AddExtensionOption("dejaduck_adaptive", "Defer small session captures until repeated SQL",

@@ -35,15 +35,25 @@ Reuse starts off. To try it on synthetic data, run [demo.sql](https://github.com
 
 The signing key is specific to v0.1.0. Future releases use a separate repository name, URL and key. This release does not require a StackTakt account.
 
-## How long does a dashboard take?
+## 62× faster dashboard loads with DejaDuck
 
-**Released v0.1.0** reuses work on the same DuckLake snapshot. In the [original 100M-row S3 study](VALIDATION.md), the pre-release build cut mean immediate refresh time from 9.56 s to 52 ms. Mean first load went from 15.18 s to 13.71 s.
+**[Published summaries](docs/summaries.md) · experimental source build**
 
-**Research prototype** on the same 26-tile dashboard cut median first load from **15.08 s to 258 ms** and median refresh from **9.57 s to 55 ms**. With the same SQL, the first load read 0.76 MB from S3, down from 1.36 GB. All 1,040 paired tile results matched stock DuckDB.
+Our DuckLake dashboard opened in **236 ms** once the totals were ready. The same SQL took **14,573 ms** on stock DuckDB 2.0.1 without DejaDuck. For example, DejaDuck counted on-time and late shipments in advance so both charts could reuse the totals.
 
-The prototype requires an experimental report runner, an engine build and five prebuilt summaries. Preparing them took **16.67 s on average**. Stock DuckDB was faster for one fresh load including preparation. By the second fresh load on the same snapshot, the prototype saved time on all four workers.
+| Median time | Stock DuckDB | With DejaDuck | Faster |
+|---|---:|---:|---:|
+| First load after preparation | 14,573 ms | 236 ms | **62×** |
+| Refresh | 8,787 ms | 50 ms | **175×** |
+| Counting late shipments | 1,161 ms | 6 ms | **191×** |
 
-[See the paired timings, preparation costs, graphic and verification script](benchmark/results/prototype/README.md). The release and prototype studies used different runners and statistics. Each compares its build with stock DuckDB.
+Preparing the totals took **16,810 ms** on average. Including that time, stock DuckDB was quicker for one visit. **DejaDuck saved time by the second load on the same data.**
+
+Every chart matched stock DuckDB in our test with synthetic data on Amazon S3. [See the graphic, benchmark details and reproduction steps](benchmark/results/published/README.md).
+
+This option is off by default. A trusted writer publishes grouped totals for a specific snapshot. Dashboard SQL stays the same. The signed v0.1.0 package only reuses work in memory.
+
+**Earlier results** · [v0.1.0 validation](VALIDATION.md) and the [research prototype](benchmark/results/prototype/README.md) used different builds and measurement methods.
 
 ## Which new queries benefit?
 
@@ -73,6 +83,8 @@ python tests/isolation.py
 python tests/hybrid.py
 python tests/expanded.py
 python tests/shared.py
+python tests/summaries.py
+python benchmark/summary_example.py
 python tests/adaptive.py
 python tests/small_snapshot.py
 python tests/replay.py
@@ -92,6 +104,7 @@ make configure_ci
 make release
 make test_release
 python tests/correctness.py --community
+python tests/summaries.py --community
 ```
 
 The SQL test loads the module from `build/release/extension/dejaduck/` directly. The Python check exercises that same module against DuckLake, including reuse after a filter change and invalidation after a write.
@@ -133,14 +146,14 @@ Every query goes through DuckDB. A hit still performs binding, validation and re
 - Use `session` for one connection. Only use `trusted_instance` across connections in **one trusted security context** in the same DuckDB instance. Never share across tenants, users with different privileges, security policies or changing credentials. Shut down the instance to discard all state.
 - The default minimum estimated source size is 10,000 rows. In shared mode, eligible single-table queries below 100,000 rows use final answers only. Setting the minimum to zero also disables this shortcut for small test fixtures. Use 100000 to restore the prior cutoff. A first query may cost more, particularly with selective predicates or many groups.
 - In grouped, exact and hybrid modes, eligible shapes include aliased SUM and COUNT of integer columns, simple group keys, boolean equality filters and some date buckets. Grouped reuse requires matching intermediate groups and measures. Exact reuse applies only to the same restricted query family. Joins, DISTINCT, unsupported expressions, time travel, transactions with local writes and ordinary DuckDB tables fall back to their existing plans.
-- This is bounded reuse within one instance. Arbitrary query fusion would require seeing a batch or coordinating plans in the engine. A busy producer can time out and leave another reader to run its original query.
+- In-memory reuse is bounded to one instance. On a source build, a locked host can also enable [published summaries](docs/summaries.md) in shared mode. A busy in-memory producer can time out and leave another reader to run its original query.
 
 See [safety and compatibility](docs/design.md), [benchmark instructions](benchmark/README.md), and [release notes](docs/v0.1.0.md). The DuckDB C++ ABI is version-specific. Use the exact engine version above.
 
 
 ## Contributing
 
-Use the [DuckDB checks](https://duckdb.org/docs/2.0/dev/building/build_configuration#tidy-check) and the repository configurations from DuckDB v2.0.1. After building, run the following from the repository root. Lint checks include the two internal headers and treat warnings in project code as errors. The header filter selects this extension instead of vendored DuckDB files.
+Use the [DuckDB checks](https://duckdb.org/docs/2.0/dev/building/build_configuration#tidy-check) and the repository configurations from DuckDB v2.0.1. After building, run the following from the repository root. Lint checks include all internal headers and treat warnings in project code as errors. The header filter selects this extension instead of vendored DuckDB files.
 
 ```sh
 python -m pip install clang-format==18.1.8 clang-tidy==18.1.8
