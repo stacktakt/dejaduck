@@ -27,7 +27,7 @@ No TTL or background invalidation service is required for snapshot freshness. Pe
 
 ## Compatibility
 
-**DuckLake.** Local tests with DuckDB 2.0.1 and DuckLake 08089b16dc cover direct attached DuckLake tables, overlapping snapshots, insert, update, delete, rollback, schema changes, detach and reattach, cache pressure and four readers. The guard does not model external authorization or policy changes. Restrict use to trusted SQL, one principal and a fixed catalog environment. No persistence, distributed sharing or coordination between processes.
+**DuckLake.** Local tests with DuckDB 2.0.1 and DuckLake 08089b16dc cover direct attached DuckLake tables, overlapping snapshots, insert, update, delete, rollback, schema changes, detach and reattach, cache pressure and four readers. The guard does not model external authorization or policy changes. Restrict use to trusted SQL, one principal and a fixed catalog environment. In-memory results stay in the instance. Only an explicit [summary publication](summaries.md) lets fresh instances use stored aggregates.
 
 **OpenIVM.** Optional and independent. With OpenIVM v0.2.0 on Linux x86-64, the test creates a materialized view, changes the base table, explicitly refreshes and checks the view. The optimizer neither maintains nor selects materialized views automatically.
 

@@ -47,6 +47,8 @@ jobs:
       - run: python tests/hybrid.py
       - run: python tests/expanded.py
       - run: python tests/shared.py
+      - run: python tests/summaries.py
+      - run: python benchmark/summary_example.py
       - run: python tests/adaptive.py
       - run: python tests/small_snapshot.py
       - run: python tests/replay.py
@@ -88,6 +90,7 @@ jobs:
           make release
           make test_release
           python tests/correctness.py --community
+          python tests/summaries.py --community
       - name: Retain tested release inputs
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
