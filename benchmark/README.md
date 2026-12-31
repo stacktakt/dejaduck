@@ -1,6 +1,8 @@
 # Reproduce the measurements
 
-Run `python benchmark/results/prototype/check.py` to verify both the [latest S3 dashboard study](results/prototype/README.md) and the [original prototype study](results/prototype-original/README.md). The checker reports first loads, refreshes and the time for one, two and five fresh loads including summary preparation. It compares the recorded output fingerprints across studies.
+Run `python benchmark/results/published/check.py` for the [stock DuckDB dashboard with published summaries](results/published/README.md). The report includes local and S3 reproduction steps.
+
+Run `python benchmark/results/prototype/check.py` to verify both the [S3 prototype rerun](results/prototype/README.md) and the [original prototype study](results/prototype-original/README.md). The checker reports first loads, refreshes and the time for one, two and five fresh loads including summary preparation. It compares the recorded output fingerprints across studies.
 
 The [local ad hoc study](results/adhoc/README.md) includes six sales queries and the TPC-H and TPC-DS coverage results. Run `python benchmark/results/adhoc/check.py` for that study. The instructions below cover the released extension.
 

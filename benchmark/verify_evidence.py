@@ -130,3 +130,5 @@ if __name__ == "__main__":
     runpy.run_path(str(root.parent / "prototype/check.py"), run_name="__main__")
     print("Local ad hoc query research")
     runpy.run_path(str(root.parent / "adhoc/check.py"), run_name="__main__")
+    print("Published summaries on stock DuckDB")
+    runpy.run_path(str(root.parent / "published/check.py"), run_name="__main__")

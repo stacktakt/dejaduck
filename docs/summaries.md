@@ -4,7 +4,7 @@ This experimental feature is available in a source build. The signed v0.1.0 bina
 
 Use this when several dashboard loads will read the same DuckLake snapshot. A trusted writer computes grouped totals once. A new DuckDB instance can then read those small DuckLake tables for its first query, even when the original table is on S3. Each chart sends its usual SQL. The reader runs entirely inside the loadable extension on stock DuckDB 2.0.1.
 
-Publication still reads the source. Include that time when estimating the cost of a single load. A write requires a new publication for subsequent snapshots. The existing S3 prototype results used a different build and runner.
+Publication still reads the source. Include that time when estimating the cost of a single load. A write requires a new publication for subsequent snapshots. See the [paired 100M-row S3 benchmark on stock DuckDB](../benchmark/results/published/README.md) for preparation costs and dashboard timings.
 
 ## Try the benchmark
 

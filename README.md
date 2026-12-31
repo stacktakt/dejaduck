@@ -37,15 +37,17 @@ The signing key is specific to v0.1.0. Future releases use a separate repository
 
 ## How long does a dashboard take?
 
-**Unreleased source build.** A trusted writer can now [publish grouped totals](docs/summaries.md) so a fresh instance of stock DuckDB 2.0.1 can answer covered DuckLake queries with unchanged SQL. This experimental option is off by default. It requires a separate preparation step. The signed v0.1.0 package only reuses work in memory.
+**[Published summaries](docs/summaries.md) · experimental source build**
 
-**Released v0.1.0** reuses work on the same DuckLake snapshot. In the [original 100M-row S3 study](VALIDATION.md), the pre-release build cut mean immediate refresh time from 9.56 s to 52 ms. Mean first load went from 15.18 s to 13.71 s.
+After preparing five DuckLake summaries, the median first load of our 26-chart dashboard fell from **14,573 ms to 236 ms (62×)** on stock DuckDB 2.0.1. Median refresh time fell from **8,787 ms to 50 ms (175×)** on the same instance and snapshot.
 
-**Research prototype** on the same 26-tile dashboard cut median first load from **15.08 s to 258 ms** and median refresh from **9.57 s to 55 ms**. With the same SQL, the first load read 0.76 MB from S3, down from 1.36 GB. All 1,040 paired tile results matched stock DuckDB.
+Preparation averaged **16,810 ms**. Including that work, stock DuckDB was faster on average for one fresh load. By the second fresh load on the same snapshot, DejaDuck saved time on all four workers.
 
-The prototype requires an experimental report runner, an engine build and five prebuilt summaries. Preparing them took **16.67 s on average**. Stock DuckDB was faster for one fresh load including preparation. By the second fresh load on the same snapshot, the prototype saved time on all four workers.
+We tested 100M synthetic order lines and 25M shipments on Amazon S3. All 1,040 paired chart results matched. [See the 20 pairs, preparation costs, graphic and reproduction steps](benchmark/results/published/README.md).
 
-[See the paired timings, preparation costs, graphic and verification script](benchmark/results/prototype/README.md). The release and prototype studies used different runners and statistics. Each compares its build with stock DuckDB.
+This option is off by default. A trusted writer publishes grouped totals for a specific snapshot. Dashboard SQL stays the same. The signed v0.1.0 package only reuses work in memory.
+
+**Earlier results** · [v0.1.0 validation](VALIDATION.md) and the [research prototype](benchmark/results/prototype/README.md) used different builds and measurement methods.
 
 ## Which new queries benefit?
 
