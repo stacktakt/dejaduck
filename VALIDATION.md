@@ -6,7 +6,7 @@ The saved trials predate the rename to `dejaduck`. The archived workers, file na
 
 ### Later research
 
-The [stock DuckDB summary benchmark](benchmark/results/published/README.md) measures the unreleased extension with five published summaries. It reports first loads, refreshes and the cost of publication separately.
+The [stock DuckDB summary benchmark](benchmark/results/published/README.md) measures the v0.2.0 implementation in a pre-release build with five published summaries. It reports first loads, refreshes and the cost of publication separately.
 
 The [100M-row S3 rerun](benchmark/results/prototype/README.md) reports the cost of preparing summaries alongside fresh dashboard loads and refreshes. The [earlier S3 prototype](benchmark/results/prototype-original/README.md) used the same dashboard. The [local ad hoc SQL study](benchmark/results/adhoc/README.md) tests different filters, joins and windows. The offline checker reports these studies separately from the v0.1.0 comparisons below.
 

@@ -1,6 +1,6 @@
 # Published DuckLake summaries on stock DuckDB
 
-This experimental feature is available in a source build. The signed v0.1.0 binaries do not include it.
+This experimental feature is available in [signed v0.2.0](../README.md#install-v020). Install the extension on the reader. For the writer, use [tools/publish.py](https://github.com/stacktakt/dejaduck/blob/v0.2.0/tools/publish.py) from the same tag. The writer only needs DuckDB and DuckLake.
 
 Use this when several dashboard loads will read the same DuckLake snapshot. A trusted writer computes grouped totals once. A new DuckDB instance can then read those small DuckLake tables for its first query, even when the original table is on S3. Each chart sends its usual SQL. The reader runs entirely inside the loadable extension on stock DuckDB 2.0.1.
 

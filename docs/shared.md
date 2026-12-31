@@ -1,6 +1,6 @@
 # Sharing work across different queries
 
-This experimental mode includes [expanded](expanded.md) and adds three ways to answer different SQL statements in a trusted DuckLake session. Each statement still runs through the stock DuckDB optimizer. By default, all reuse is in memory. A source build can also read [published summaries](summaries.md) when a trusted host explicitly selects a generation. Reuse is off until you choose a scope and approve the tables.
+This experimental mode includes [expanded](expanded.md) and adds three ways to answer different SQL statements in a trusted DuckLake session. Each statement still runs through the stock DuckDB optimizer. By default, all reuse is in memory. DejaDuck v0.2.0 can also read [published summaries](summaries.md) when a trusted host explicitly selects a generation. Reuse is off until you choose a scope and approve the tables.
 
 ## Try it
 

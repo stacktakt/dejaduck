@@ -4,40 +4,46 @@ DejaDuck (`dejaduck`) is an independent DuckDB extension that reuses results and
 
 Two charts ask for delivered and undelivered sales. The second chart can use the grouped totals computed for the first. A refresh of the first chart can reuse its finished answer. This experimental C++ extension checks the DuckLake snapshot before either kind of reuse.
 
-Each chart still submits its original SQL separately. The extension runs inside stock DuckDB 2.0.1 without a separate server, proxy or engine patch. MIT licensed. **[v0.1.0](https://github.com/stacktakt/dejaduck/releases/tag/v0.1.0)** is an experimental release. See the [validation report and limitations](VALIDATION.md) before enabling it.
+Each chart still submits its original SQL separately. The extension runs inside stock DuckDB 2.0.1 without a separate server, proxy or engine patch. MIT licensed. **[v0.2.0](https://github.com/stacktakt/dejaduck/releases/tag/v0.2.0)** is an experimental release. See the [validation report and limitations](VALIDATION.md) before enabling it.
 
-## Install v0.1.0
+## Install v0.2.0
 
 Use **DuckDB 2.0.1** on Linux x86-64, Linux ARM64 or Apple Silicon. DejaDuck is an independent, experimental extension. The signed packages for this version live in a GitHub repository pinned to a specific commit. Run these commands in a trusted DuckDB CLI session.
 
 ```sql
 SET allow_extension_repositories = 'allowed';
-CREATE EXTENSION REPOSITORY dejaduck_v010
-    WITH PREFIX 'https://raw.githubusercontent.com/stacktakt/dejaduck/ec84a9502101132ddb43f63a9f991d97bb7bcfea';
+CREATE EXTENSION REPOSITORY dejaduck_v020
+    WITH PREFIX 'https://raw.githubusercontent.com/stacktakt/dejaduck/67180664e641c4bbd674f6484c753148a011d329';
 ```
 
 Check the displayed SHA-256 fingerprint before installing. Stop if it differs from this value.
 
 ```text
-04000e7c9b92b213ea074591bffc64d9031f199757f8de879cf44537e6a7470c
+3631abb4f6867e8de456dab6664ea5205a4b1419250053529e5953e77f781822
 ```
 
-Then run the following in the same session. Keep unsigned extensions disabled.
+Then run the following in the same session. Keep unsigned extensions disabled. To upgrade from an earlier version, start a fresh DuckDB process and use `FORCE INSTALL dejaduck FROM dejaduck_v020;` in place of the DejaDuck install line below.
 
 ```sql
 INSTALL ducklake;
 LOAD ducklake;
-INSTALL dejaduck FROM dejaduck_v010;
-LOAD dejaduck FROM dejaduck_v010;
+INSTALL dejaduck FROM dejaduck_v020;
+LOAD dejaduck FROM dejaduck_v020;
 ```
 
-Reuse starts off. To try it on synthetic data, run [demo.sql](https://github.com/stacktakt/dejaduck/blob/v0.1.0/demo.sql) in an empty working directory after loading both extensions. Expect totals of 9, 9 and 3, then 14 after the insert. For your own workload, explicitly select approved DuckLake tables and use session scope. Read the [isolation requirements](https://github.com/stacktakt/dejaduck/blob/v0.1.0/SECURITY.md) before sharing an instance.
+Reuse starts off. To try it on synthetic data, run [demo.sql](https://github.com/stacktakt/dejaduck/blob/v0.2.0/demo.sql) in an empty working directory after loading both extensions. Expect totals of 9, 9 and 3, then 14 after the insert. For your own workload, explicitly select approved DuckLake tables and use session scope. Read the [isolation requirements](https://github.com/stacktakt/dejaduck/blob/v0.2.0/SECURITY.md) before sharing an instance.
 
-The signing key is specific to v0.1.0. Future releases use a separate repository name, URL and key. This release does not require a StackTakt account.
+[Release notes and package verification](https://github.com/stacktakt/dejaduck/releases/tag/v0.2.0) · [How to publish and use summaries](https://github.com/stacktakt/dejaduck/blob/v0.2.0/docs/summaries.md)
+
+The signing key and repository name are specific to v0.2.0. This release does not require a StackTakt account.
+
+### Install v0.1.0
+
+For the previous version, use the [original installation instructions and fingerprint](https://github.com/stacktakt/dejaduck/blob/v0.1.0/README.md#install-v010). Its in-memory reuse works within a single instance.
 
 ## 62× faster dashboard loads with DejaDuck
 
-**[Published summaries](docs/summaries.md) · experimental source build**
+**[Published summaries](docs/summaries.md) · available in signed v0.2.0**
 
 Our DuckLake dashboard opened in **236 ms** once the totals were ready. The same SQL took **14,573 ms** on stock DuckDB 2.0.1 without DejaDuck. For example, DejaDuck counted on-time and late shipments in advance so both charts could reuse the totals.
 
@@ -51,7 +57,7 @@ Preparing the totals took **16,810 ms** on average. Including that time, stock D
 
 Every chart matched stock DuckDB in our test with synthetic data on Amazon S3. [See the graphic, benchmark details and reproduction steps](benchmark/results/published/README.md).
 
-This option is off by default. A trusted writer publishes grouped totals for a specific snapshot. Dashboard SQL stays the same. The signed v0.1.0 package only reuses work in memory.
+This option is off by default. A trusted writer publishes grouped totals for a specific snapshot. Dashboard SQL stays the same. The benchmark used a pre-release build with the same optimizer and publisher source as v0.2.0.
 
 **Earlier results** · [v0.1.0 validation](VALIDATION.md) and the [research prototype](benchmark/results/prototype/README.md) used different builds and measurement methods.
 
@@ -146,9 +152,9 @@ Every query goes through DuckDB. A hit still performs binding, validation and re
 - Use `session` for one connection. Only use `trusted_instance` across connections in **one trusted security context** in the same DuckDB instance. Never share across tenants, users with different privileges, security policies or changing credentials. Shut down the instance to discard all state.
 - The default minimum estimated source size is 10,000 rows. In shared mode, eligible single-table queries below 100,000 rows use final answers only. Setting the minimum to zero also disables this shortcut for small test fixtures. Use 100000 to restore the prior cutoff. A first query may cost more, particularly with selective predicates or many groups.
 - In grouped, exact and hybrid modes, eligible shapes include aliased SUM and COUNT of integer columns, simple group keys, boolean equality filters and some date buckets. Grouped reuse requires matching intermediate groups and measures. Exact reuse applies only to the same restricted query family. Joins, DISTINCT, unsupported expressions, time travel, transactions with local writes and ordinary DuckDB tables fall back to their existing plans.
-- In-memory reuse is bounded to one instance. On a source build, a locked host can also enable [published summaries](docs/summaries.md) in shared mode. A busy in-memory producer can time out and leave another reader to run its original query.
+- In-memory reuse is bounded to one instance. In v0.2.0, a locked host can also enable [published summaries](docs/summaries.md) in shared mode. A busy in-memory producer can time out and leave another reader to run its original query.
 
-See [safety and compatibility](docs/design.md), [benchmark instructions](benchmark/README.md), and [release notes](docs/v0.1.0.md). The DuckDB C++ ABI is version-specific. Use the exact engine version above.
+See [safety and compatibility](docs/design.md), [benchmark instructions](benchmark/README.md), and [release notes](docs/v0.2.0.md). The DuckDB C++ ABI is version-specific. Use the exact engine version above.
 
 
 ## Contributing
