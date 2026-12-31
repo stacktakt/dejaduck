@@ -24,6 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           gh api repos/stacktakt/dejaduck/actions/runs/52904725507 | jq -e '.conclusion == "success" and .head_sha == "4bb7ac213cab80cf630b18efa9d2ee7b0f3e6986"'
+          mkdir -p build
           jq -r '.inputs[] | [.id,.archive,.target] | @tsv' release/v0.1.0.json | while read -r id digest target; do
             gh api "repos/stacktakt/dejaduck/actions/artifacts/$id/zip" > "$target.zip"
             echo "$digest  $target.zip" | sha256sum -c -
