@@ -1,34 +1,47 @@
-# A fresh dashboard in 251 ms with prebuilt summaries
+# A fresh 26-tile dashboard in 258 ms with prebuilt summaries
 
-On a new DuckDB instance, the same 26 tiles took a median **15.03 s on stock DuckDB and 251 ms on the DejaDuck research prototype**. The prototype read 0.76 MB from S3 instead of 1.36 GB. Dashboard authors kept their SQL. The host prepared five summaries in advance and coordinated duplicate work across four pages.
+The DejaDuck research prototype loaded a 26-tile dashboard in **258 ms** on a fresh instance. Stock DuckDB took **15.08 s** with the same SQL. The first load read **0.76 MB** from Amazon S3 with the prototype and **1.36 GB** with stock DuckDB.
 
-**Availability.** These are research results. The [released extension](../../../README.md#install-v010) provides in-memory reuse. This experiment additionally used a C++ report runner, a preconfigured grouping, persistent aggregates and an experimental DuckDB aggregation change. Installing v0.1.0 alone does not reproduce these numbers.
+**The tradeoff is preparation.** A host built five summaries in advance, taking **16.67 s on average**. Stock DuckDB finished sooner for one fresh load. By the second fresh load on the same snapshot, the prototype had saved time on all four workers.
 
 | Dashboard time | Stock DuckDB median | Prototype median | Stock p95 | Prototype p95 |
 |---|---:|---:|---:|---:|
-| First load | 15.03 s | 251 ms | 15.91 s | 272 ms |
-| Immediate refresh | 9.42 s | 61 ms | 10.23 s | 67 ms |
+| First load | 15.08 s | 258 ms | 15.84 s | 278 ms |
+| Immediate refresh | 9.57 s | 55 ms | 10.48 s | 64 ms |
 
-The first-load speedup of **about 60×** is the ratio of the two unrounded medians. The prototype completed first in all 20 pairs. Immediate refresh reused the same database instance and snapshot. The [original release study](../../../VALIDATION.md) reported means from another runner. The difference between its refresh time and this one cannot establish a version-to-version change.
+The prototype finished first in all 20 pairs for both phases. The unrounded medians give a **59× first-load speedup** and a **173× refresh speedup**, rounded to the nearest whole number. Refresh used the same instance and snapshot.
 
-## When preparation pays off
+## When the summaries pay off
 
-Building the summaries took **17.78 s on average** across four workers, read 1.36 GB from S3 and wrote about 22 KB of summary Parquet per worker. That time is separate from the table above. For one isolated dashboard starting with raw files, preparing the summaries can take longer than running the dashboard directly. Multiple fresh readers can use the same preparation. A data change requires a new validated publication.
+| Fresh dashboard loads on one snapshot | Stock DuckDB | Prototype including preparation | Workers faster with prototype |
+|---|---:|---:|---:|
+| 1 | 15.19 s | 16.93 s | 0 of 4 |
+| 2 | 30.02 s | 17.19 s | 4 of 4 |
+| 5 | 75.75 s | 17.96 s | 4 of 4 |
 
-The median first dashboard issued 8 S3 GETs with summaries and 4,733 on stock. Both immediate refreshes had zero median GETs. The runner shared three duplicate headline results. Its experimental dictionary optimization recorded zero eligible rows here. The comparison measures the combined configuration. It cannot assign the gain to a particular code change.
+For each worker we summed its first one, two or five fresh loads and added its measured preparation time once for the prototype. The table shows the **mean of the four worker totals**. This calculation excludes the intervening refreshes, shared ingestion and process startup. When data changes, the host must validate the summaries for the new snapshot before readers reuse them.
 
-## What we measured
+Preparing the summaries read 1.36 GB and stored about 22 KB of Parquet per worker. A fresh dashboard issued a median of 4,733 S3 GETs on stock and 8 on the prototype. Both immediate refreshes had zero median GETs. Data volumes use decimal units and count GET response lengths.
+
+## What changed in this rerun
+
+We reran the [original dashboard study](../prototype-original/README.md) on research revision `e48a09a`, which includes the new planner for ad hoc SQL. The dashboard's unpartitioned tables cannot use its automatic index. The runner used the same five summaries, one configured grouping and three shared headline results as before. The experimental dictionary optimization processed zero eligible rows. This comparison measures the combined build against stock. It cannot isolate the effect of a single change. See the [separate ad hoc study](../adhoc/README.md) for new filters, joins and windows.
+
+The [released extension](../../../README.md#install-v010) provides in-memory reuse. These research figures also require persistent summaries, a C++ report runner and an experimental DuckDB build. The [v0.1.0 study](../../../VALIDATION.md) used a different runner and reports means.
+
+## How we measured
 
 - Synthetic DuckLake on Amazon S3 in us-west-2 with a local metadata catalog, 100 million order lines and 25 million shipment rows. See the [generator](../../fixture.py), [20 SQL statements](../../dashboard.sql) and [four pages](../../pages.json).
-- DuckDB 2.0.1 on Linux AMD64, DuckLake 08089b16dc, two DuckDB threads and a 4 GB memory limit. Four workers ran five pairs each. Execution order alternated, with each arm running first ten times. The 20 pairs share four workers, so the p95 is exploratory.
-- Each arm started a fresh process and instance, loaded its dependencies and attached the same lake before timing. The dashboard clock covered reader creation, snapshot pinning, a one-row fact probe per page, execution, fetching, materialization and commit. It excluded process launch, attach, summary preparation and verification. Cold refers to the database instance. Shared upstream caches may still be warm.
-- All **1,040 paired tile results** matched across first loads and immediate refreshes. Each dashboard fingerprint includes output positions, names, types, NULLs, values, duplicates and explicit row order. Unordered rows are sorted before comparison. The runner rejects truncated results.
-- Median means the average of the two middle observations. The p95 is the 19th ordered value. S3 bytes are sums of GET response lengths. Timings describe this synthetic workload.
+- DuckDB 2.0.1 on Linux AMD64 with DuckLake 08089b16dc, two DuckDB threads and a 4 GB memory limit. Four workers ran five pairs each. Order alternated, with each arm first ten times. The median averages the two middle observations. The p95 is the 19th ordered observation. The 20 pairs share four workers, so the p95 is exploratory.
+- Each arm started a fresh process and database instance, loaded dependencies and attached the lake before timing. The clock covered reader creation, snapshot pinning, one fact-row probe per page, execution, fetching, materialization and commit. It excluded startup, attach, summary preparation and verification. Upstream caches may still be warm.
+- **All 1,040 paired tile results matched** across first loads and refreshes. Each dashboard fingerprint includes tile positions, column names, types, NULLs, values, duplicates and explicit row order. The runner sorts unordered rows and rejects truncated results. The fingerprints also matched the earlier study.
+
+The rerun cost an estimated **$0.28** at [CodeBuild](https://aws.amazon.com/codebuild/pricing/) and [S3](https://aws.amazon.com/s3/pricing/) list rates in Oregon. This covers 23 rounded medium build minutes, 106,720 logged GETs, 664 writes and temporary storage. Four attempts stopped during dependency installation. They account for four of the 23 minutes and contributed no dashboard samples. The estimate excludes minor control requests and billing adjustments.
 
 ## Check the figures
 
-Run `python benchmark/results/prototype/check.py` in the repository root. It needs only Python 3.12. It checks [80 dashboard observations](observations.csv), [worker metadata and preparation costs](workers.json), input hashes, paired order, snapshot agreement and stored fingerprints. It recomputes all reported medians. The experimental executable is outside this distribution, so the checker verifies recorded evidence only.
+Run `python benchmark/results/prototype/check.py` from the repository root with Python 3.12. It verifies the [80 dashboard observations](observations.csv), [worker metadata and preparation costs](workers.json), input hashes, paired order, snapshot agreement and stored fingerprints. It checks both sets of measurements offline. The experimental executable is outside this distribution.
 
 [Download the benchmark graphic](dejaduck-dashboard.png)
 
-<img src="dejaduck-dashboard.png" width="520" alt="With prebuilt summaries, the research prototype loaded a 26-tile dashboard in 251 milliseconds versus 15.03 seconds on stock DuckDB. Summaries took 17.78 seconds on average to build.">
+<img src="dejaduck-dashboard.png" width="520" alt="With prebuilt summaries, the prototype loaded a 26-tile dashboard in 258 milliseconds versus 15.08 seconds on stock DuckDB. Summary preparation averaged 16.67 seconds.">
