@@ -62,12 +62,12 @@ def stage(key, repository, targets, build):
     (repository / "LICENSE").write_bytes(Path("LICENSE").read_bytes())
     (repository / "index.html").write_text(f"""<!doctype html><html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>StackTakt Optimizer for DuckDB</title>
+<title>DuckLake Optimizer</title>
 <style>body{{margin:10vh auto;padding:1em;max-width:48em;font:18px/1.55 system-ui;color:#142b35}}pre{{padding:1em;background:#edf8f6;overflow:auto}}code{{overflow-wrap:anywhere}}a{{color:#066963}}</style>
-<h1>StackTakt Optimizer for DuckDB</h1>
+<h1>DuckLake Optimizer</h1>
 <p>Reuse small DuckLake aggregates across queries on one DuckDB instance. Free under MIT.</p>
 <p>Version {VERSION} for DuckDB {ENGINE}. Verify the fingerprint against the
-<a href="https://github.com/stacktakt/stacktakt-optimizer">source and quick start</a> before installing.</p>
+<a href="https://github.com/stacktakt/ducklake-optimizer">source and quick start</a> before installing.</p>
 <pre>CREATE EXTENSION REPOSITORY extensions.stacktakt.com;</pre>
 <p><code>sha256:{fingerprint}</code></p>
 <pre>INSTALL {NAME} FROM extensions.stacktakt.com;

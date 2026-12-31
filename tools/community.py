@@ -20,7 +20,7 @@ print(f"""extension:
     - nicholasnunes-management
 
 repo:
-  github: stacktakt/stacktakt-optimizer
+  github: stacktakt/ducklake-optimizer
   ref: {sys.argv[1]}
 
 docs:

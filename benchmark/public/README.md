@@ -29,4 +29,4 @@ The ranked experiment uses unchanged ClickBench statements 34 and 35 in file ord
 
 Both targeted comparisons use 12 trials by default and rotate all permutations of the execution modes. Set `PREVIOUS` to the absolute path of the earlier shared binary to include that comparator. The coverage script checks its archived Linux AMD64 hash. For a local rebuild of the earlier source set `PREVIOUS_SHA256` to the independently verified digest for that build. Set `PREVIOUS_MIN_ROWS` if that comparison build uses a different default than 100000. Leave the comparator variables unset for stock versus current.
 
-The full study needs no StackTakt account, warehouse router or SQL proxy. For S3 follow the [separate dashboard instructions](../README.md) and set a spending limit first. Local timings do not establish S3 performance or cost reductions.
+The local study runs directly in DuckDB. For S3 follow the [separate dashboard instructions](../README.md) and set a spending limit first. Local timings do not establish S3 performance or cost reductions.

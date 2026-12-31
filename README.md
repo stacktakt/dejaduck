@@ -1,8 +1,8 @@
-# StackTakt Optimizer for DuckDB
+# DuckLake Optimizer
 
 Two charts ask for delivered and undelivered sales. The second chart can use the grouped totals computed for the first. A refresh of the first chart can reuse its finished answer. This experimental C++ extension checks the DuckLake snapshot before either kind of reuse.
 
-Each chart still submits its original SQL separately. The extension runs inside stock DuckDB 2.0.1 with no server, proxy, StackTakt account or engine patch. MIT licensed. **Source preview.** Signed binaries are pending. See the [validation report and limitations](VALIDATION.md) before enabling it.
+Each chart still submits its original SQL separately. The extension runs inside stock DuckDB 2.0.1 without a separate server, proxy or engine patch. MIT licensed. **Source preview.** Signed binaries are pending. See the [validation report and limitations](VALIDATION.md) before enabling it.
 
 ## Validation
 
@@ -87,3 +87,7 @@ bash tools/lint.sh
 ```
 
 Keep optimizations optional. Add a positive reuse test, near misses and a write invalidation test. Include the cost of the first query when reporting reuse gains. Keep external extension patches in their own upstream projects.
+
+---
+
+An open-source project by [StackTakt](https://stacktakt.com).
