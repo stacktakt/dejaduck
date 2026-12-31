@@ -39,9 +39,11 @@ The signing key is specific to v0.1.0. Future releases use a separate repository
 
 **Released v0.1.0** reuses work on the same DuckLake snapshot. In the [original 100M-row S3 study](VALIDATION.md), the pre-release build cut mean immediate refresh time from 9.56 s to 52 ms. Mean first load went from 15.18 s to 13.71 s.
 
-**Research prototype** on a fresh instance cut median first load from **15.03 s to 251 ms** with the same dashboard SQL. It read 0.76 MB from S3 instead of 1.36 GB. Five summaries took 17.78 s on average to build ahead of time. That investment pays off when several fresh readers use the same snapshot. The install above provides v0.1.0. The prototype requires an experimental report runner and engine build.
+**Research prototype** on the same 26-tile dashboard cut median first load from **15.08 s to 258 ms** and median refresh from **9.57 s to 55 ms**. With the same SQL, the first load read 0.76 MB from S3, down from 1.36 GB. All 1,040 paired tile results matched stock DuckDB.
 
-[See the paired timings, graphic and verification script](benchmark/results/prototype/README.md). The two studies used different runners and statistics. Each compares its build with stock DuckDB on the same workload.
+The prototype requires an experimental report runner, an engine build and five prebuilt summaries. Preparing them took **16.67 s on average**. Stock DuckDB was faster for one fresh load including preparation. By the second fresh load on the same snapshot, the prototype saved time on all four workers.
+
+[See the paired timings, preparation costs, graphic and verification script](benchmark/results/prototype/README.md). The release and prototype studies used different runners and statistics. Each compares its build with stock DuckDB.
 
 ## Which new queries benefit?
 
