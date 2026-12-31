@@ -36,26 +36,27 @@ def connect(mode, pair=False):
     if mode in modules:
         scope = "session" if pair else args.scope
         tables = "lake.main.hits" if pair else "lake.gold.fact_order_lines,lake.gold.fact_shipments"
-        # The archived comparator predates the public SQL name.
-        legacy = mode == "previous" and modules[mode].stem == "stacktakt_optimizer"
-        name = "stacktakt_optimizer" if legacy else "ducklake_optimizer"
+        # Earlier builds register their own SQL settings.
+        name = "dejaduck"
+        if mode == "previous" and modules[mode].stem in ("stacktakt_optimizer", "ducklake_optimizer"):
+            name = modules[mode].stem
         db.execute(f"SET GLOBAL {name}_mode='shared'")
         db.execute(f"SET GLOBAL {name}_scope='{scope}'")
         db.execute(f"SET GLOBAL {name}_tables='{tables}'")
         if args.trace:
             db.execute(f"SET GLOBAL {name}_trace=true")
         if args.adaptive and mode == "candidate":
-            db.execute("SET GLOBAL ducklake_optimizer_adaptive=true")
+            db.execute("SET GLOBAL dejaduck_adaptive=true")
         if mode == "bypass":
-            db.execute("SET GLOBAL ducklake_optimizer_min_rows=100000")
+            db.execute("SET GLOBAL dejaduck_min_rows=100000")
         with db.cursor() as probe:
             settings = probe.execute(f"""SELECT current_setting('{name}_mode'),
                 current_setting('{name}_scope'), current_setting('{name}_tables')""")
             assert settings.fetchone() == ("shared", scope, tables)
             if args.adaptive:
-                assert probe.execute("SELECT current_setting('ducklake_optimizer_adaptive')").fetchone() == (mode == "candidate",)
+                assert probe.execute("SELECT current_setting('dejaduck_adaptive')").fetchone() == (mode == "candidate",)
             if mode == "bypass":
-                assert probe.execute("SELECT current_setting('ducklake_optimizer_min_rows')").fetchone() == (100000,)
+                assert probe.execute("SELECT current_setting('dejaduck_min_rows')").fetchone() == (100000,)
     return db
 
 

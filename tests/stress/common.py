@@ -20,7 +20,7 @@ BINARY = Path(
     os.environ.get(
         "BINARY",
         ROOT.parent.parent
-        / "build/linux_amd64/ducklake_optimizer.duckdb_extension",
+        / "build/linux_amd64/dejaduck.duckdb_extension",
     )
 ).resolve()
 SHA = hashlib.sha256(BINARY.read_bytes()).hexdigest()
@@ -46,7 +46,7 @@ def lake(module=True, threads=1, memory="384MB"):
             c.execute("LOAD '" + str(BINARY).replace("'", "''") + "'")
         else:
             assert not c.execute(
-                "SELECT * FROM duckdb_extensions() WHERE loaded AND extension_name='ducklake_optimizer'"
+                "SELECT * FROM duckdb_extensions() WHERE loaded AND extension_name='dejaduck'"
             ).fetchall()
         tmp = tmp.replace("'", "''")
         c.execute(
@@ -57,11 +57,11 @@ def lake(module=True, threads=1, memory="384MB"):
 
 def enable(c, mode="hybrid", scope="session", tables="lake.sales.events", trace=True):
     c.execute("USE lake")
-    c.execute(f"SET ducklake_optimizer_scope='{scope}'")
-    c.execute(f"SET ducklake_optimizer_mode='{mode}'")
-    c.execute(f"SET ducklake_optimizer_tables='{tables}'")
-    c.execute("SET ducklake_optimizer_min_rows=0")
-    c.execute(f"SET ducklake_optimizer_trace={trace}")
+    c.execute(f"SET dejaduck_scope='{scope}'")
+    c.execute(f"SET dejaduck_mode='{mode}'")
+    c.execute(f"SET dejaduck_tables='{tables}'")
+    c.execute("SET dejaduck_min_rows=0")
+    c.execute(f"SET dejaduck_trace={trace}")
 
 
 def query(c, sql):
@@ -95,7 +95,7 @@ def events(tmp):
     logs = tmp.read().decode().splitlines()
     tmp.seek(0)
     tmp.truncate()
-    return [line.split()[1] for line in logs if line.startswith("DUCKLAKE_OPTIMIZER ")]
+    return [line.split()[1] for line in logs if line.startswith("DEJADUCK ")]
 
 
 def rss():

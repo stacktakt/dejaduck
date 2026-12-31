@@ -19,7 +19,7 @@ The runner creates a temporary local DuckLake fixture, checks all 26 outputs aga
 For a fresh reliability run on Linux AMD64, use the following commands. On other platforms replace the target directory and use the local equivalent of sha256sum.
 
 ```sh
-export BINARY="$PWD/build/linux_amd64/ducklake_optimizer.duckdb_extension"
+export BINARY="$PWD/build/linux_amd64/dejaduck.duckdb_extension"
 export EXPECTED_SHA256=$(sha256sum "$BINARY" | cut -d' ' -f1)
 export MODE=shared
 python tests/stress/boundaries.py

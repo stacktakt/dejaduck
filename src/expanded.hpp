@@ -37,7 +37,7 @@ struct ExpansionState : ClientContextState {
 			if (!e.abandoned) {
 				e.complete = true;
 				if (target->trace) {
-					fprintf(stderr, "DUCKLAKE_OPTIMIZER exact_fill\n");
+					fprintf(stderr, "DEJADUCK exact_fill\n");
 				}
 				e.cv.notify_all();
 			}
@@ -45,7 +45,7 @@ struct ExpansionState : ClientContextState {
 		reset();
 	}
 };
-static constexpr const char *STATE_NAME = "ducklake_optimizer.result.capture.v1";
+static constexpr const char *STATE_NAME = "dejaduck.result.capture.v1";
 static void PlanCapture(ClientContext &ctx, std::shared_ptr<Spec> spec) {
 	auto st = ctx.registered_state->GetOrCreate<ExpansionState>(STATE_NAME);
 	st->reset();
@@ -62,7 +62,7 @@ struct PassResult : PhysicalOperator {
 		children.push_back(child);
 	}
 	string GetName() const override {
-		return "DUCKLAKE_OPTIMIZER_OBSERVE";
+		return "DEJADUCK_OBSERVE";
 	}
 	bool RequiresFinalExecute() const override {
 		return true;
@@ -114,7 +114,7 @@ struct PassResult : PhysicalOperator {
 			e.release();
 			e.cv.notify_all();
 			if (s.trace) {
-				fprintf(stderr, "DUCKLAKE_OPTIMIZER exact_skip\n");
+				fprintf(stderr, "DEJADUCK exact_skip\n");
 			}
 		}
 		return OperatorResultType::NEED_MORE_INPUT;
@@ -134,10 +134,10 @@ struct CaptureRoot : LogicalExtensionOperator {
 		ResolveTypes();
 	}
 	string GetExtensionName() const override {
-		return "ducklake_optimizer";
+		return "dejaduck";
 	}
 	string GetName() const override {
-		return "DUCKLAKE_OPTIMIZER_OBSERVE";
+		return "DEJADUCK_OBSERVE";
 	}
 	bool SupportSerialization() const override {
 		return false;
@@ -553,11 +553,11 @@ static void expanded(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 	if (!root || Targets().grouped || Targets().final || ctx.GetConnectionType() != ConnectionType::USER) {
 		return;
 	}
-	auto scope = setting(ctx, "ducklake_optimizer_scope");
+	auto scope = setting(ctx, "dejaduck_scope");
 	if (scope != "session" && scope != "trusted_instance") {
 		return;
 	}
-	auto sql = ctx.GetCurrentQuery(), tables = setting(ctx, "ducklake_optimizer_tables");
+	auto sql = ctx.GetCurrentQuery(), tables = setting(ctx, "dejaduck_tables");
 	if (sql.empty() || sql.size() > 16384 || tables.empty() || tables.size() > 1024 ||
 	    sql.find("__mq_") != string::npos || !setting(ctx, "default_collation").empty() ||
 	    BufferManager::GetBufferManager(ctx).GetMaxMemory() < 128ULL * 1024 * 1024) {
@@ -580,7 +580,7 @@ static void expanded(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 		return;
 	}
 	uint64_t minimum = 0;
-	if (!ctx.TryGetCurrentSetting(Identifier("ducklake_optimizer_min_rows"), minimum) || check.rows < minimum ||
+	if (!ctx.TryGetCurrentSetting(Identifier("dejaduck_min_rows"), minimum) || check.rows < minimum ||
 	    !canonical_functions(ctx)) {
 		return;
 	}
@@ -588,7 +588,7 @@ static void expanded(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 	if (root->types.empty() || root->types.size() > 128) {
 		return;
 	}
-	auto rank = setting(ctx, "ducklake_optimizer_mode") == "shared" ? MatchRankedCount(*root) : RankedCount {};
+	auto rank = setting(ctx, "dejaduck_mode") == "shared" ? MatchRankedCount(*root) : RankedCount {};
 	if (rank.limit) {
 		auto leaf = root.get();
 		while (leaf->children.size() == 1) {
@@ -627,10 +627,10 @@ static void expanded(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 	s.database = check.db;
 	s.scope = scope;
 	s.tables = tables;
-	s.mode = setting(ctx, "ducklake_optimizer_mode");
+	s.mode = setting(ctx, "dejaduck_mode");
 	s.settings = result_settings(ctx);
 	s.exact = true;
-	s.trace = setting(ctx, "ducklake_optimizer_trace") == "true";
+	s.trace = setting(ctx, "dejaduck_trace") == "true";
 	s.row = LogicalType::STRUCT(std::move(cols));
 	check.part(scope);
 	check.part(tables);
@@ -659,8 +659,8 @@ static void expanded(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 	Parser compiled(ctx);
 	const auto prefix = s.projection ? rank.label + ", " : string();
 	compiled.ParseQuery("SELECT " + prefix +
-	                    "__mq_item.* FROM (SELECT unnest(ducklake_optimizer_final_read(ver)) AS __mq_item FROM " +
-	                    snap + " v(ver)) q" + (rank.limit ? " ORDER BY __mq_item.__mq_c1 DESC" : ""));
+	                    "__mq_item.* FROM (SELECT unnest(dejaduck_final_read(ver)) AS __mq_item FROM " + snap +
+	                    " v(ver)) q" + (rank.limit ? " ORDER BY __mq_item.__mq_c1 DESC" : ""));
 	struct Reset {
 		~Reset() {
 			Targets().final = nullptr;

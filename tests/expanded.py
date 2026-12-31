@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
     rows = [("one", 1), ("two", 1)]
     expect(c, sql, rows, ["exact_fill"])
     expect(c, sql, rows, ["exact_hit"])
-    c.execute("SET ducklake_optimizer_tables='lake.sales.events'")
+    c.execute("SET dejaduck_tables='lake.sales.events'")
     expect(c, sql, rows, [])
     select_mode(c, "expanded")
     c.execute("UPDATE sales.many SET label='second' WHERE id=2")

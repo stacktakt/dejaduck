@@ -11,7 +11,7 @@ if len(sys.argv) != 2 or not re.fullmatch("[0-9a-f]{40}", sys.argv[1]):
 demo = Path("demo.sql").read_text()
 print(f"""extension:
   name: {NAME}
-  description: Reuse small grouped aggregates between DuckLake queries on one DuckDB instance
+  description: DejaDuck reuses results and grouped aggregates across DuckLake queries in one DuckDB instance
   version: {VERSION}
   language: C++
   build: cmake
@@ -20,7 +20,7 @@ print(f"""extension:
     - nicholasnunes-management
 
 repo:
-  github: stacktakt/ducklake-optimizer
+  github: stacktakt/dejaduck
   ref: {sys.argv[1]}
 
 docs:

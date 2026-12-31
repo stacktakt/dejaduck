@@ -10,11 +10,11 @@ assert __debug__ and duckdb.__version__ == '2.0.1'
 
 
 def check(conn, statement, event=None, blocked=()):
-    previous = conn.execute("SELECT current_setting('ducklake_optimizer_scope')").fetchone()[0]
-    conn.execute("SET ducklake_optimizer_scope='off'")
+    previous = conn.execute("SELECT current_setting('dejaduck_scope')").fetchone()[0]
+    conn.execute("SET dejaduck_scope='off'")
     ref, empty = observed(conn, statement)
     assert not empty
-    conn.execute(f"SET ducklake_optimizer_scope='{previous}'")
+    conn.execute(f"SET dejaduck_scope='{previous}'")
     actual, events = observed(conn, statement)
     assert actual == ref, (statement, ref, actual, events)
     assert not set(blocked).intersection(events), (statement, events)

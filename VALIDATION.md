@@ -2,7 +2,7 @@
 
 The experimental optimizer reused work most often on dashboard refreshes. On a synthetic 100M-row DuckLake dashboard on S3, it completed the first load faster than stock DuckDB in 11 of 12 paired trials and the refresh faster in all 12. On 164 distinct analytical queries, just one query reused work on its first pass.
 
-The saved trials predate the rename to `ducklake_optimizer`. The archived workers, file names and checksums identify the original binaries. Use the [current runner](benchmark/README.md) to measure a fresh build.
+The saved trials predate the rename to `dejaduck`. The archived workers, file names and checksums identify the original binaries. Use the [current runner](benchmark/README.md) to measure a fresh build.
 
 ## Verify the evidence
 

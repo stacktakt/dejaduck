@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.5)
-set(TARGET_NAME ducklake_optimizer)
+set(TARGET_NAME dejaduck)
 set(EXTENSION_NAME ${TARGET_NAME}_extension)
 project(${TARGET_NAME})
 set(CMAKE_CXX_STANDARD 17)
-build_static_extension(${TARGET_NAME} src/ducklake_optimizer.cpp)
-build_loadable_extension(${TARGET_NAME} " " src/ducklake_optimizer.cpp)
+build_static_extension(${TARGET_NAME} src/dejaduck.cpp)
+build_loadable_extension(${TARGET_NAME} " " src/dejaduck.cpp)
 install(TARGETS ${EXTENSION_NAME} EXPORT "${DUCKDB_EXPORT_SET}"
         LIBRARY DESTINATION "${INSTALL_LIB_DIR}"
         ARCHIVE DESTINATION "${INSTALL_LIB_DIR}")

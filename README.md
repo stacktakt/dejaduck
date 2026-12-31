@@ -1,6 +1,6 @@
-# DuckLake Optimizer
+# DejaDuck
 
-DuckLake Optimizer (`ducklake_optimizer`) is an independent community project for DuckDB.
+DejaDuck (`dejaduck`) is an independent DuckDB extension that reuses results and intermediate calculations across DuckLake queries.
 
 Two charts ask for delivered and undelivered sales. The second chart can use the grouped totals computed for the first. A refresh of the first chart can reuse its finished answer. This experimental C++ extension checks the DuckLake snapshot before either kind of reuse.
 
@@ -43,11 +43,11 @@ The demo opts in for one table and lowers the row threshold for a four-row examp
 
 ```sql
 USE lake;
-SET ducklake_optimizer_tables = 'lake.sales.events';
-SET ducklake_optimizer_scope = 'session';
-SET ducklake_optimizer_mode = 'hybrid';
-SET ducklake_optimizer_min_rows = 0;
-SET ducklake_optimizer_trace = true;
+SET dejaduck_tables = 'lake.sales.events';
+SET dejaduck_scope = 'session';
+SET dejaduck_mode = 'hybrid';
+SET dejaduck_min_rows = 0;
+SET dejaduck_trace = true;
 
 SELECT SUM(amount) AS total FROM sales.events WHERE delivered = TRUE;
 SELECT SUM(amount) AS total FROM sales.events WHERE delivered = TRUE;
@@ -58,7 +58,7 @@ The first query returns **9** and stores both the grouped totals and final answe
 
 ## Choose a mode
 
-| Setting for `ducklake_optimizer_mode` | What gets reused |
+| Setting for `dejaduck_mode` | What gets reused |
 |---|---|
 | `grouped` (default) | Intermediate totals from compatible queries |
 | `exact` | Small, complete results matching the original SQL and execution context |

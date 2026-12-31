@@ -118,9 +118,10 @@ def benchmark(suite):
                 with contextlib.chdir(location), duckdb.connect(config=config) as c:
                     c.execute("SET enable_progress_bar=false;LOAD ducklake")
                     module = previous if mode == "previous" else binary
-                    legacy = mode == "previous" and module.stem == "stacktakt_optimizer"
-                    name = "stacktakt_optimizer" if legacy else "ducklake_optimizer"
-                    trace_prefix = "STACKTAKT " if legacy else "DUCKLAKE_OPTIMIZER "
+                    name = "dejaduck"
+                    if mode == "previous" and module.stem in ("stacktakt_optimizer", "ducklake_optimizer"):
+                        name = module.stem
+                    trace_prefix = "STACKTAKT " if name == "stacktakt_optimizer" else name.upper() + " "
                     if mode != "stock":
                         c.execute("LOAD '" + str(module).replace("'", "''") + "'")
                     assert c.execute(

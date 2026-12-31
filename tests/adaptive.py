@@ -10,10 +10,10 @@ assert __debug__ and duckdb.__version__ == "2.0.1"
 
 
 def check(query, expected=None, forbidden=()):
-    db.execute("SET ducklake_optimizer_scope='off'")
+    db.execute("SET dejaduck_scope='off'")
     reference, trace = observed(db, query)
     assert not trace
-    db.execute("SET ducklake_optimizer_scope='session'")
+    db.execute("SET dejaduck_scope='session'")
     actual, trace = observed(db, query)
     assert actual == reference, (query, actual, reference, trace)
     if expected:
@@ -32,15 +32,15 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
            WHEN i<12 THEN 'c' WHEN i<14 THEN 'd' ELSE NULL END) AS region, i%2 AS channel
            FROM range(15) t(i)""")
     select_mode(db, "shared")
-    db.execute("SET ducklake_optimizer_min_rows=10000")
+    db.execute("SET dejaduck_min_rows=10000")
     q = "SELECT SUM(amount) AS amount FROM sales.events LIMIT 500"
     check(q, "exact_fill")
     check(q, "exact_hit")
     db.execute("INSERT INTO sales.events VALUES (0, 99)")
     check(q, "exact_fill", ["exact_hit"])
-    db.execute("SET ducklake_optimizer_min_rows=100000")
+    db.execute("SET dejaduck_min_rows=100000")
     check(q, forbidden=["exact_hit", "exact_fill", "hit", "fill"])
-    db.execute("SET ducklake_optimizer_min_rows=10000")
+    db.execute("SET dejaduck_min_rows=10000")
     limited = "SELECT k, SUM(amount) AS total FROM sales.events GROUP BY k ORDER BY k LIMIT 1"
     for _ in range(2):
         check(limited, forbidden=["exact_hit", "exact_fill"])
@@ -82,8 +82,8 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
 
     def configure(conn, scope="session"):
         select_mode(conn, "shared", scope)
-        conn.execute("SET ducklake_optimizer_min_rows=10000")
-        conn.execute("SET ducklake_optimizer_adaptive=true")
+        conn.execute("SET dejaduck_min_rows=10000")
+        conn.execute("SET dejaduck_adaptive=true")
 
     def run(conn, event, value=60000, sql=q):
         (_, rows), trace = observed(conn, sql)
@@ -102,7 +102,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
         run(db, "exact_fill")
         run(peer, "exact_fill")
         run(db, "exact_hit")
-        db.execute("SET ducklake_optimizer_tables=''")
+        db.execute("SET dejaduck_tables=''")
         run(db, None)
         configure(db)
         db.execute("BEGIN")

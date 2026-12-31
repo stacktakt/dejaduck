@@ -536,8 +536,8 @@ static const Spec &spec_of(ExpressionState &st) {
 static void verify(const Spec &s, ClientContext &ctx, uint64_t version) {
 	auto &cat = Catalog::GetCatalog(ctx, Identifier(s.database));
 	if (cat.GetOid() != s.catalog || ctx.GetConnectionId() != s.connection || version != s.snapshot ||
-	    !Transaction::Get(ctx, cat).IsReadOnly() || setting(ctx, "ducklake_optimizer_scope") != s.scope ||
-	    setting(ctx, "ducklake_optimizer_tables") != s.tables || setting(ctx, "ducklake_optimizer_mode") != s.mode ||
+	    !Transaction::Get(ctx, cat).IsReadOnly() || setting(ctx, "dejaduck_scope") != s.scope ||
+	    setting(ctx, "dejaduck_tables") != s.tables || setting(ctx, "dejaduck_mode") != s.mode ||
 	    (s.exact && result_settings(ctx) != s.settings)) {
 		throw InvalidInputException("optimizer context changed, rebind the statement");
 	}
@@ -549,7 +549,7 @@ static void read_state(DataChunk &in, ExpressionState &st, Vector &out) {
 		out.SetValue(i, Value::LIST(s.row, s.slot->rows));
 	}
 	if (s.trace) {
-		fprintf(stderr, "DUCKLAKE_OPTIMIZER %shit\n",
+		fprintf(stderr, "DEJADUCK %shit\n",
 		        s.projection  ? "projection_"
 		        : s.exact     ? "exact_"
 		        : s.histogram ? "range_"
@@ -606,13 +606,13 @@ static void capture(DataChunk &in, ExpressionState &st, Vector &out) {
 		e.release();
 		e.cv.notify_all();
 		if (s.trace) {
-			fprintf(stderr, "DUCKLAKE_OPTIMIZER %sskip\n", s.exact ? "exact_" : "");
+			fprintf(stderr, "DEJADUCK %sskip\n", s.exact ? "exact_" : "");
 		}
 	} else if (int64_t(e.rows.size()) == expected) {
 		e.complete = true;
 		e.cv.notify_all();
 		if (s.trace) {
-			fprintf(stderr, "DUCKLAKE_OPTIMIZER %sfill\n", s.exact ? "exact_" : "");
+			fprintf(stderr, "DEJADUCK %sfill\n", s.exact ? "exact_" : "");
 		}
 	}
 }
@@ -670,7 +670,7 @@ static optional_idx SmallQuerySnapshot(OptimizerExtensionInput &in, const string
 		return snapshot(in, sql);
 	}
 	auto &transaction = MetaTransaction::Get(ctx);
-	auto memo = ctx.registered_state->GetOrCreate<PinnedSnapshot>("ducklake_optimizer.pinned_snapshot.v1");
+	auto memo = ctx.registered_state->GetOrCreate<PinnedSnapshot>("dejaduck.pinned_snapshot.v1");
 	if (memo->version.IsValid() && memo->transaction_id == transaction.global_transaction_id &&
 	    memo->catalog_id == catalog_id && memo->database == db) {
 		return memo->version;
@@ -793,10 +793,10 @@ static bool canonical_functions(ClientContext &ctx) {
 	       system_function("date_trunc", T::SCALAR_FUNCTION_ENTRY) && system_function("nullif", T::MACRO_ENTRY) &&
 	       system_function("/", T::SCALAR_FUNCTION_ENTRY) && system_function("//", T::SCALAR_FUNCTION_ENTRY) &&
 	       system_function("ducklake_current_snapshot", T::TABLE_FUNCTION_ENTRY) &&
-	       system_function("ducklake_optimizer_capture", T::SCALAR_FUNCTION_ENTRY) &&
-	       system_function("ducklake_optimizer_read", T::SCALAR_FUNCTION_ENTRY) &&
-	       system_function("ducklake_optimizer_final_capture", T::SCALAR_FUNCTION_ENTRY) &&
-	       system_function("ducklake_optimizer_final_read", T::SCALAR_FUNCTION_ENTRY);
+	       system_function("dejaduck_capture", T::SCALAR_FUNCTION_ENTRY) &&
+	       system_function("dejaduck_read", T::SCALAR_FUNCTION_ENTRY) &&
+	       system_function("dejaduck_final_capture", T::SCALAR_FUNCTION_ENTRY) &&
+	       system_function("dejaduck_final_read", T::SCALAR_FUNCTION_ENTRY);
 }
 // Do not let duplicate readers block a connection indefinitely. A timeout
 // leaves the request on its original bound plan. Never publish partial output.
@@ -1003,7 +1003,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 	if (!root || in.context.GetConnectionType() != ConnectionType::USER) {
 		return;
 	}
-	auto scope = setting(in.context, "ducklake_optimizer_scope");
+	auto scope = setting(in.context, "dejaduck_scope");
 	if (scope != "session" && scope != "trusted_instance") {
 		return;
 	}
@@ -1033,7 +1033,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 	if (StringUtil::Lower(sql.substr(0, 8)) == "explain ") {
 		sql = sql.substr(8);
 	}
-	const auto mode = setting(in.context, "ducklake_optimizer_mode");
+	const auto mode = setting(in.context, "dejaduck_mode");
 	bool shared = !exact_only && mode == "shared";
 	bool expanded_mode = shared || mode == "expanded";
 	if (sql.size() > 2048 || sql.empty() ||
@@ -1145,7 +1145,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 		fields.push_back(agg + " AS " + a);
 	}
 	auto full = db + "." + base;
-	auto tables = setting(in.context, "ducklake_optimizer_tables");
+	auto tables = setting(in.context, "dejaduck_tables");
 	if (tables.size() > 1024 || ("," + tables + ",").find("," + full + ",") == string::npos) {
 		return;
 	}
@@ -1156,7 +1156,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 	// optimize() already checked the row threshold on the small exact path.
 	if (!exact_only) {
 		uint64_t minimum = 0;
-		if (!in.context.TryGetCurrentSetting(Identifier("ducklake_optimizer_min_rows"), minimum)) {
+		if (!in.context.TryGetCurrentSetting(Identifier("dejaduck_min_rows"), minimum)) {
 			return;
 		}
 		if (minimum > 0 && g.EstimateSourceCardinality(in.context) < minimum) {
@@ -1183,7 +1183,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 	spec.scope = scope;
 	spec.lookup_only = explain;
 	spec.tables = tables;
-	spec.trace = setting(in.context, "ducklake_optimizer_trace") == "true";
+	spec.trace = setting(in.context, "dejaduck_trace") == "true";
 	string source;
 	if (!exact_only) {
 		source = "SELECT " + join(fields) + " FROM " + full;
@@ -1249,9 +1249,8 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 			final.exact = false;
 			final.slot.reset();
 		} else if (!final.owner) {
-			replacement =
-			    "SELECT __mq_item.* FROM (SELECT unnest(ducklake_optimizer_final_read(ver)) AS __mq_item FROM " + snap +
-			    " v(ver)) q" + order;
+			replacement = "SELECT __mq_item.* FROM (SELECT unnest(dejaduck_final_read(ver)) AS __mq_item FROM " + snap +
+			              " v(ver)) q" + order;
 		}
 	}
 	if (replacement.empty()) {
@@ -1314,7 +1313,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 			string partial;
 			if (producer) {
 				partial = "SELECT item.* FROM (SELECT r AS item, count(*) OVER () AS n FROM (" + source +
-				          ") r) q CROSS JOIN " + snap + " v(ver) WHERE ducklake_optimizer_capture(item,n,ver)";
+				          ") r) q CROSS JOIN " + snap + " v(ver) WHERE dejaduck_capture(item,n,ver)";
 			} else {
 				Blocks project;
 				if (spec.rollup) {
@@ -1326,7 +1325,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 					}
 				}
 				partial = "SELECT " + (spec.rollup ? join(project) : string("item.*")) +
-				          " FROM (SELECT unnest(ducklake_optimizer_read(ver)) AS item FROM " + snap + " v(ver))";
+				          " FROM (SELECT unnest(dejaduck_read(ver)) AS item FROM " + snap + " v(ver))";
 			}
 			replacement = "WITH " + alias + " AS MATERIALIZED (" + partial + ") " + s.ToString();
 		}
@@ -1336,8 +1335,7 @@ static void rewrite(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &ro
 			replacement = "SELECT __mq_item.* FROM (SELECT __mq_result AS __mq_item, count(*) OVER () AS "
 			              "__mq_n FROM (" +
 			              replacement + ") __mq_result(" + join(names) + ")) __mq_q CROSS JOIN " + snap +
-			              " __mq_version(__mq_v) WHERE ducklake_optimizer_final_capture(__mq_item,__mq_n,__mq_v)" +
-			              order;
+			              " __mq_version(__mq_v) WHERE dejaduck_final_capture(__mq_item,__mq_n,__mq_v)" + order;
 		}
 	}
 	Parser compiled(in.context);
@@ -1379,19 +1377,19 @@ struct RecentStatements : ClientContextState {
 };
 static bool AdmitSessionQuery(ClientContext &ctx) {
 	bool adaptive = false;
-	if (!ctx.TryGetCurrentSetting(Identifier("ducklake_optimizer_adaptive"), adaptive) || !adaptive) {
+	if (!ctx.TryGetCurrentSetting(Identifier("dejaduck_adaptive"), adaptive) || !adaptive) {
 		return true;
 	}
 	const auto &sql = ctx.GetCurrentQuery();
 	if (sql.empty() || sql.size() > 2048 || StringUtil::Lower(sql.substr(0, 7)) != "select ") {
 		return false;
 	}
-	auto history = ctx.registered_state->GetOrCreate<RecentStatements>("ducklake_optimizer.admission.v1");
+	auto history = ctx.registered_state->GetOrCreate<RecentStatements>("dejaduck.admission.v1");
 	if (history->Seen(sql)) {
 		return true;
 	}
-	if (setting(ctx, "ducklake_optimizer_trace") == "true") {
-		fprintf(stderr, "DUCKLAKE_OPTIMIZER deferred\n");
+	if (setting(ctx, "dejaduck_trace") == "true") {
+		fprintf(stderr, "DEJADUCK deferred\n");
 	}
 	return false;
 }
@@ -1437,7 +1435,7 @@ static void optimize(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 		if (!MayReuse(*root)) {
 			return;
 		}
-		const auto scope = setting(in.context, "ducklake_optimizer_scope");
+		const auto scope = setting(in.context, "dejaduck_scope");
 		if (scope != "session" && scope != "trusted_instance") {
 			return;
 		}
@@ -1450,7 +1448,7 @@ static void optimize(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 			auto &scan = leaf->Cast<LogicalGet>();
 			uint64_t minimum = 0;
 			if (scan.GetName() != "DUCKLAKE_SCAN" ||
-			    !in.context.TryGetCurrentSetting(Identifier("ducklake_optimizer_min_rows"), minimum)) {
+			    !in.context.TryGetCurrentSetting(Identifier("dejaduck_min_rows"), minimum)) {
 				return;
 			}
 			if (minimum > 0) {
@@ -1458,7 +1456,7 @@ static void optimize(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 				if (rows < minimum) {
 					return;
 				}
-				if (rows < 100000 && setting(in.context, "ducklake_optimizer_mode") == "shared") {
+				if (rows < 100000 && setting(in.context, "dejaduck_mode") == "shared") {
 					// Avoid building grouped intermediates for small approved sources.
 					// Trusted peers can reuse an answer before this connection repeats.
 					if (scope != "session" || AdmitSessionQuery(in.context)) {
@@ -1472,14 +1470,14 @@ static void optimize(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 			rewrite(in, root->children[0], false, true);
 		} else {
 			auto original = root.get();
-			if (root->type == LogicalOperatorType::LOGICAL_LIMIT &&
-			    setting(in.context, "ducklake_optimizer_mode") == "shared" && MatchRankedCount(*root).limit) {
+			if (root->type == LogicalOperatorType::LOGICAL_LIMIT && setting(in.context, "dejaduck_mode") == "shared" &&
+			    MatchRankedCount(*root).limit) {
 				expanded(in, root);
 				return;
 			}
 			rewrite(in, root);
-			if (original == root.get() && (setting(in.context, "ducklake_optimizer_mode") == "expanded" ||
-			                               setting(in.context, "ducklake_optimizer_mode") == "shared")) {
+			if (original == root.get() && (setting(in.context, "dejaduck_mode") == "expanded" ||
+			                               setting(in.context, "dejaduck_mode") == "shared")) {
 				expanded(in, root);
 			}
 		}
@@ -1497,32 +1495,29 @@ static void optimize(OptimizerExtensionInput &in, unique_ptr<LogicalOperator> &r
 }
 } // namespace duo
 extern "C" {
-DUCKDB_CPP_EXTENSION_ENTRY(ducklake_optimizer, loader) {
+DUCKDB_CPP_EXTENSION_ENTRY(dejaduck, loader) {
 	auto &config = DBConfig::GetConfig(loader.GetDatabaseInstance());
-	config.AddExtensionOption("ducklake_optimizer_mode", "grouped, exact, hybrid, expanded or shared",
-	                          LogicalType::VARCHAR, Value("grouped"));
-	config.AddExtensionOption("ducklake_optimizer_scope", "off, session or trusted_instance", LogicalType::VARCHAR,
-	                          Value("off"));
-	config.AddExtensionOption("ducklake_optimizer_tables", "Approved low-cardinality sources", LogicalType::VARCHAR,
-	                          Value(""));
-	config.AddExtensionOption("ducklake_optimizer_min_rows", "Skip small estimated source scans", LogicalType::UBIGINT,
+	config.AddExtensionOption("dejaduck_mode", "grouped, exact, hybrid, expanded or shared", LogicalType::VARCHAR,
+	                          Value("grouped"));
+	config.AddExtensionOption("dejaduck_scope", "off, session or trusted_instance", LogicalType::VARCHAR, Value("off"));
+	config.AddExtensionOption("dejaduck_tables", "Approved low-cardinality sources", LogicalType::VARCHAR, Value(""));
+	config.AddExtensionOption("dejaduck_min_rows", "Skip small estimated source scans", LogicalType::UBIGINT,
 	                          Value::UBIGINT(10000));
-	config.AddExtensionOption("ducklake_optimizer_adaptive", "Defer small session captures until repeated SQL",
+	config.AddExtensionOption("dejaduck_adaptive", "Defer small session captures until repeated SQL",
 	                          LogicalType::BOOLEAN, Value::BOOLEAN(false));
-	config.AddExtensionOption("ducklake_optimizer_trace", "Emit cache event names", LogicalType::BOOLEAN,
-	                          Value::BOOLEAN(false));
-	ScalarFunction read("ducklake_optimizer_read", vector<LogicalType> {LogicalType::UBIGINT}, LogicalType::ANY,
-	                    duo::read_state, duo::bind_read);
-	ScalarFunction observe("ducklake_optimizer_capture",
+	config.AddExtensionOption("dejaduck_trace", "Emit cache event names", LogicalType::BOOLEAN, Value::BOOLEAN(false));
+	ScalarFunction read("dejaduck_read", vector<LogicalType> {LogicalType::UBIGINT}, LogicalType::ANY, duo::read_state,
+	                    duo::bind_read);
+	ScalarFunction observe("dejaduck_capture",
 	                       vector<LogicalType> {LogicalType::ANY, LogicalType::BIGINT, LogicalType::UBIGINT},
 	                       LogicalType::BOOLEAN, duo::capture, duo::bind_capture);
 	read.SetVolatile();
 	observe.SetVolatile();
 	loader.RegisterFunction(read);
 	loader.RegisterFunction(observe);
-	ScalarFunction final_read("ducklake_optimizer_final_read", vector<LogicalType> {LogicalType::UBIGINT},
-	                          LogicalType::ANY, duo::read_state, duo::bind_final_read);
-	ScalarFunction final_observe("ducklake_optimizer_final_capture",
+	ScalarFunction final_read("dejaduck_final_read", vector<LogicalType> {LogicalType::UBIGINT}, LogicalType::ANY,
+	                          duo::read_state, duo::bind_final_read);
+	ScalarFunction final_observe("dejaduck_final_capture",
 	                             vector<LogicalType> {LogicalType::ANY, LogicalType::BIGINT, LogicalType::UBIGINT},
 	                             LogicalType::BOOLEAN, duo::capture, duo::bind_final_capture);
 	final_read.SetVolatile();

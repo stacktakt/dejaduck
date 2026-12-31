@@ -14,7 +14,7 @@ assert __debug__ and duckdb.__version__ == "2.0.1"
 
 def readers(queries, event):
     with db.cursor() as stock:
-        stock.execute("USE lake; SET ducklake_optimizer_scope='off'")
+        stock.execute("USE lake; SET dejaduck_scope='off'")
         expected = [execute(stock, q) for q in queries]
     gate = Barrier(len(queries), timeout=30)
 
@@ -37,7 +37,7 @@ def readers(queries, event):
         log.seek(0)
         trace = log.read().decode().splitlines()
     assert expected == actual
-    assert trace.count("DUCKLAKE_OPTIMIZER " + event) == len(queries), trace
+    assert trace.count("DEJADUCK " + event) == len(queries), trace
     print("PASS", len(queries), "simultaneous readers", event)
 
 
@@ -60,7 +60,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
     select_mode(db, "shared", "trusted_instance")
     detail = "SELECT k,channel,SUM(amt) AS s FROM sales.events GROUP BY k,channel ORDER BY k,channel"
     plan, trace = observed(db, "EXPLAIN " + detail)
-    assert not trace and "ducklake_optimizer_capture" not in str(plan).lower()
+    assert not trace and "dejaduck_capture" not in str(plan).lower()
     assert "fill" in observed(db, detail)[1]
     readers([f"SELECT k, SUM(amt) AS v{i} FROM sales.events GROUP BY k ORDER BY k" for i in range(4)], "rollup_hit")
     observed(db, buyers(0))
@@ -74,7 +74,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
     print("PASS quoted reserved columns bypass grouped SQL regeneration")
     q = "SELECT SUM(amt) AS cents FROM sales.events"
     for suffix in ("|a", "|b"):
-        db.execute("SET ducklake_optimizer_tables='lake.sales.events," + suffix + "'")
+        db.execute("SET dejaduck_tables='lake.sales.events," + suffix + "'")
         first, cold = observed(db, q)
         second, hot = observed(db, q)
         assert first == second and "exact_fill" in cold and "exact_hit" in hot
@@ -85,15 +85,15 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
 # Lock the configuration before handing any cursor to a caller.
 with duckdb.connect(config={"allow_unsigned_extensions": True}) as host:
     host.execute(f"LOAD '{binary}'")
-    host.execute("""SET GLOBAL ducklake_optimizer_scope='session';
-                    SET GLOBAL ducklake_optimizer_tables='lake.sales.events';
+    host.execute("""SET GLOBAL dejaduck_scope='session';
+                    SET GLOBAL dejaduck_tables='lake.sales.events';
                     SET GLOBAL lock_configuration=true""")
     with host.cursor() as user:
         for statement in (
-            "SET ducklake_optimizer_scope='trusted_instance'",
-            "SET GLOBAL ducklake_optimizer_scope='trusted_instance'",
-            "RESET ducklake_optimizer_scope",
-            "SET ducklake_optimizer_tables='lake.sales.other'",
+            "SET dejaduck_scope='trusted_instance'",
+            "SET GLOBAL dejaduck_scope='trusted_instance'",
+            "RESET dejaduck_scope",
+            "SET dejaduck_tables='lake.sales.other'",
             "SET lock_configuration=false",
         ):
             try:
@@ -102,6 +102,6 @@ with duckdb.connect(config={"allow_unsigned_extensions": True}) as host:
                 assert "lock" in str(exc).lower(), str(exc)
             else:
                 raise AssertionError(statement)
-        assert user.execute("""SELECT current_setting('ducklake_optimizer_scope'),
-            current_setting('ducklake_optimizer_tables')""").fetchone() == ("session", "lake.sales.events")
+        assert user.execute("""SELECT current_setting('dejaduck_scope'),
+            current_setting('dejaduck_tables')""").fetchone() == ("session", "lake.sales.events")
     print("PASS locked host configuration rejects local and global changes")
