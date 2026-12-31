@@ -1,0 +1,79 @@
+name: Distribute signed DejaDuck v0.2.0
+on:
+  push:
+    branches: [release/prepare-v0.2.0]
+    paths: ['.github/workflows/distribute.yml', 'release/v0.2.0.json']
+permissions: {}
+jobs:
+  stage:
+    if: github.repository == 'stacktakt/dejaduck'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download and verify tested build archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/stacktakt/dejaduck/actions/runs/53031011366 | jq -e '.conclusion == "success" and .head_sha == "de49f852a19186623cdd156b051fcba75bdcb391"'
+          mkdir -p build
+          jq -r '.inputs[] | [.id,.archive,.target] | @tsv' release/v0.2.0.json | while read -r id digest target; do
+            gh api "repos/stacktakt/dejaduck/actions/artifacts/$id/zip" > "$target.zip"
+            echo "$digest  $target.zip" | sha256sum -c -
+            unzip -q "$target.zip" dejaduck.duckdb_extension NOTICES.txt -d "build/$target"
+          done
+      - name: Validate signed binaries
+        run: |
+          python3 tools/assemble.py build "$RUNNER_TEMP/site" release/v0.2.0.json 3631abb4f6867e8de456dab6664ea5205a4b1419250053529e5953e77f781822
+          cd "$RUNNER_TEMP/site"
+          sha256sum -c SHA256SUMS
+          sha256sum SHA256SUMS
+      - id: publish
+        name: Publish a separate version-specific extension repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          cd "$RUNNER_TEMP/site"
+          git init -b dist-v0.2.0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f .
+          git commit -m 'Distribute DejaDuck v0.2.0 for DuckDB 2.0.1'
+          git remote add origin https://github.com/stacktakt/dejaduck.git
+          git push origin HEAD:refs/heads/dist-v0.2.0
+          echo "commit=$(git rev-parse HEAD)" | tee -a "$GITHUB_OUTPUT"
+  install:
+    needs: stage
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install duckdb-cli==2.0.1 duckdb==2.0.1
+      - run: duckdb -no-init -bail -c 'INSTALL ducklake'
+      - name: Verify clean install from public HTTPS
+        env:
+          DIST: ${{ needs.stage.outputs.commit }}
+        run: |
+          python tools/verify_host.py 3631abb4f6867e8de456dab6664ea5205a4b1419250053529e5953e77f781822 "$DIST"
+          python release/verify_summary.py 3631abb4f6867e8de456dab6664ea5205a4b1419250053529e5953e77f781822 "$DIST"
