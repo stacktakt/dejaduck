@@ -4,10 +4,10 @@ Opt in after setting a scope and an approved DuckLake table list on each connect
 
 ```sql
 USE lake;
-SET stacktakt_optimizer_scope='session';
-SET stacktakt_optimizer_tables='lake.mart.sales,lake.mart.segments';
-SET stacktakt_optimizer_mode='expanded';
-SET stacktakt_optimizer_trace=true;
+SET ducklake_optimizer_scope='session';
+SET ducklake_optimizer_tables='lake.mart.sales,lake.mart.segments';
+SET ducklake_optimizer_mode='expanded';
+SET ducklake_optimizer_trace=true;
 SELECT "s"."region", COUNT(DISTINCT "s"."buyer_id") AS buyers
 FROM "mart"."sales" AS "s"
 GROUP BY 1 ORDER BY 1;

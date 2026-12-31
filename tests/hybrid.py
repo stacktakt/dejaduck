@@ -13,7 +13,7 @@ from correctness import binary, enable, execute, no, yes
 
 def select_mode(db, mode, scope="session"):
     enable(db, scope)
-    db.execute(f"SET stacktakt_optimizer_mode='{mode}'")
+    db.execute(f"SET ducklake_optimizer_mode='{mode}'")
 
 
 def observed(db, sql):
@@ -30,7 +30,7 @@ def observed(db, sql):
         events = [
             line.split()[1]
             for line in log.read().decode().splitlines()
-            if line.startswith("STACKTAKT ")
+            if line.startswith("DUCKLAKE_OPTIMIZER ")
         ]
     return result, events
 
@@ -45,7 +45,7 @@ def expect(db, sql, rows, events=None):
 
 def verify_modes(db, mode):
     assert db.execute(
-        "SELECT current_setting('stacktakt_optimizer_mode')"
+        "SELECT current_setting('ducklake_optimizer_mode')"
     ).fetchone() == ("grouped",)
     select_mode(db, mode)
     first = ["exact_fill"] if mode == "exact" else ["fill", "exact_fill"]
@@ -65,7 +65,7 @@ def verify_modes(db, mode):
         expect(second, yes, [(9,)], first)
         select_mode(db, mode, "trusted_instance")
         expect(db, yes, [(9,)], ["exact_hit"])
-        db.execute("SET stacktakt_optimizer_tables=''")
+        db.execute("SET ducklake_optimizer_tables=''")
         expect(db, yes, [(9,)], [])
         select_mode(db, mode, "off")
         expect(db, yes, [(9,)], [])
@@ -159,7 +159,7 @@ def verify_simultaneous_readers(db, mode):
     def reader(_):
         with db.cursor() as other:
             select_mode(other, mode, "trusted_instance")
-            other.execute("SET stacktakt_optimizer_trace=false")
+            other.execute("SET ducklake_optimizer_trace=false")
             start.wait()
             return execute(other, sql)
 

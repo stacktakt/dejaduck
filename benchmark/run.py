@@ -77,11 +77,11 @@ def run(c, pool, mode, rep, workers):
         with c.cursor() as r:
             r.execute("USE lake")
             if mode in native_modes:
-                r.execute(f"SET stacktakt_optimizer_mode='{mode}'")
+                r.execute(f"SET ducklake_optimizer_mode='{mode}'")
                 r.execute(
-                    "SET stacktakt_optimizer_tables='lake.gold.fact_order_lines,lake.gold.fact_shipments'"
+                    "SET ducklake_optimizer_tables='lake.gold.fact_order_lines,lake.gold.fact_shipments'"
                 )
-                r.execute("SET stacktakt_optimizer_scope='trusted_instance'")
+                r.execute("SET ducklake_optimizer_scope='trusted_instance'")
             r.execute("BEGIN")
             v = r.execute(
                 "select max(snapshot_id) from ducklake_snapshots('lake')"

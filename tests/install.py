@@ -51,9 +51,9 @@ SELECT current_setting('allow_unsigned_extensions') AS unsigned_mode;
             assert "Unexpected demo values" in str(exc)
         else:
             raise AssertionError("Accepted a demo with a missing result")
-        assert result.stderr.count("STACKTAKT hit") == 1
-        assert result.stderr.count("STACKTAKT exact_hit") == 1
-        assert result.stderr.count("STACKTAKT exact_fill") == 3
+        assert result.stderr.count("DUCKLAKE_OPTIMIZER hit") == 1
+        assert result.stderr.count("DUCKLAKE_OPTIMIZER exact_hit") == 1
+        assert result.stderr.count("DUCKLAKE_OPTIMIZER exact_fill") == 3
 
         # A damaged signature must fail before the extension can run.
         artifact = repository / ENGINE / platform / (NAME + ".duckdb_extension.gz")
@@ -83,7 +83,7 @@ SELECT current_setting('allow_unsigned_extensions') AS unsigned_mode;
             recovery = "SET allow_extension_repositories='allowed';"
             if restore:
                 recovery += f" FORCE INSTALL {NAME} FROM localtest;"
-            recovery += f" LOAD {NAME} FROM localtest; SELECT current_setting('stacktakt_optimizer_scope') AS scope;"
+            recovery += f" LOAD {NAME} FROM localtest; SELECT current_setting('ducklake_optimizer_scope') AS scope;"
             verified = subprocess.run(
                 command + ["-no-init", "-no-agent", "-bail", "-csv"],
                 input=recovery,

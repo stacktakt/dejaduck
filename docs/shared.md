@@ -8,10 +8,10 @@ Use a table in the current DuckLake catalog with integer sales amounts, integer 
 
 ```sql
 USE lake;
-SET stacktakt_optimizer_tables='lake.mart.sales';
-SET stacktakt_optimizer_scope='session';
-SET stacktakt_optimizer_mode='shared';
-SET stacktakt_optimizer_trace=true;
+SET ducklake_optimizer_tables='lake.mart.sales';
+SET ducklake_optimizer_scope='session';
+SET ducklake_optimizer_mode='shared';
+SET ducklake_optimizer_trace=true;
 
 SELECT region, channel, SUM(cents) AS revenue, COUNT(buyer) AS orders
 FROM mart.sales GROUP BY 1,2 ORDER BY 1,2;
@@ -59,15 +59,15 @@ The second query can prepend an integer label to the first answer. The optimizer
 
 On eligible small tables, the first execution still scans the data and records the final answer. Repeated statements can reuse the result within the selected scope. In an explicit read transaction the optimizer remembers one pinned DuckLake version per connection, keyed by transaction and catalog. A change of catalog requires a fresh lookup. Autocommit queries still look up their own version. Every replay rechecks the snapshot and context.
 
-For short-lived sessions with no repeat traffic, try `SET stacktakt_optimizer_min_rows=100000` to skip small scans. This also gives up refresh hits for those scans. Compare both passes against stock on your own data. See the [reproduction guide](../benchmark/README.md).
+For short-lived sessions with no repeat traffic, try `SET ducklake_optimizer_min_rows=100000` to skip small scans. This also gives up refresh hits for those scans. Compare both passes against stock on your own data. See the [reproduction guide](../benchmark/README.md).
 
 ### Opt-in adaptive capture
 
 For short-lived connections, enable the following after configuring approved tables and session scope.
 
 ```sql
-SET stacktakt_optimizer_mode = 'shared';
-SET stacktakt_optimizer_adaptive = true;
+SET ducklake_optimizer_mode = 'shared';
+SET ducklake_optimizer_adaptive = true;
 ```
 
 For a small single-source scan at or above the positive row threshold and below 100,000 estimated rows, the first planning request for a SELECT records a fingerprint and runs the original plan. The next matching request can store a result. A third can hit. Trace events for a simple eligible query are `deferred`, `exact_fill` and `exact_hit`. Leave this setting off if the first refresh matters more than reducing one-off writes.

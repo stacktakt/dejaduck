@@ -11,7 +11,7 @@ from pathlib import Path
 
 ENGINE = "v2.0.1"
 VERSION = "0.1.0"
-NAME = "stacktakt_optimizer"
+NAME = "ducklake_optimizer"
 SHA = {
     "linux_amd64": "2d5655fd5948dfb0cd16df5fc8f7cdf0b37948374cf0629af995cf4a5e3a4c82",
     "linux_arm64": "3d581ff935f1836363cc459e640737cdc1892ab3ed69e74853e93f01d9d071f0",
@@ -89,7 +89,7 @@ def build(target):
         "-fPIC",
         "-I" + str(inc / "src/include"),
         "-I" + str(inc / "third_party/fmt/include"),
-        "src/stacktakt_optimizer.cpp",
+        "src/ducklake_optimizer.cpp",
         "-L" + str(root),
     ]
     libs = [
@@ -102,7 +102,7 @@ def build(target):
         args += [
             "-dynamiclib",
             "-Wl,-dead_strip",
-            "-Wl,-exported_symbol,_stacktakt_optimizer_duckdb_cpp_init",
+            "-Wl,-exported_symbol,_ducklake_optimizer_duckdb_cpp_init",
         ] + libs
     else:
         args += (

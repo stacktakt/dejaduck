@@ -16,8 +16,8 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
             CREATE TABLE {catalog}.sales.events AS SELECT {amount}::BIGINT AS amount
             FROM range(60000)""")
     select_mode(db, "shared", "trusted_instance")
-    db.execute("SET stacktakt_optimizer_min_rows=10000")
-    db.execute("SET stacktakt_optimizer_tables='lake.sales.events,other.sales.events'")
+    db.execute("SET ducklake_optimizer_min_rows=10000")
+    db.execute("SET ducklake_optimizer_tables='lake.sales.events,other.sales.events'")
     sql = "SELECT SUM(amount) AS amount FROM sales.events LIMIT 500"
 
     def expect(value, events, statement=sql):
@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
         db.execute("BEGIN")
         expect(60110, fill)
         expect(60000, [], sql.replace("events", f"events AT (VERSION => {v})"))
-        db.execute("SET stacktakt_optimizer_tables=''")
+        db.execute("SET ducklake_optimizer_tables=''")
         expect(60110, [])
         db.execute("COMMIT")
     print("PASS pinned reader, second catalog, settings, commits, own writes, rollback and time travel")

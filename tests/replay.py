@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
         select_mode(db, mode, "trusted_instance")
         with db.cursor() as peer:
             select_mode(peer, mode, "trusted_instance")
-            peer.execute("SET stacktakt_optimizer_scope='off'")
+            peer.execute("SET ducklake_optimizer_scope='off'")
             expected, _ = observed(peer, query)
             _, preparing = observed(db, "PREPARE report AS " + query)
             # A one-shot timer can fire before execution starts or after it
@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), duckdb.connect
             warm, warm_execute = observed(db, "EXECUTE report")
             assert warm == expected
             peer.execute("BEGIN; INSERT INTO sales.events VALUES (0, 19); COMMIT")
-            peer.execute("SET stacktakt_optimizer_scope='off'")
+            peer.execute("SET ducklake_optimizer_scope='off'")
             after, _ = observed(peer, query)
             actual, changed = observed(db, "EXECUTE report")
             assert actual == after and actual != expected

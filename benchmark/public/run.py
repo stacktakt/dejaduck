@@ -56,7 +56,7 @@ def inputs(suite):
     return list(enumerate((root / "bi.sql").read_text().strip().splitlines(), 1)), None
 
 
-def timed(db, sql, log):
+def timed(db, sql, log, trace_prefix):
     log.seek(0)
     log.truncate()
     started = time.perf_counter_ns()
@@ -78,7 +78,7 @@ def timed(db, sql, log):
     out["events"] = [
         s.split()[1]
         for s in log.read().decode(errors="replace").splitlines()
-        if s.startswith("STACKTAKT ")
+        if s.startswith(trace_prefix)
     ]
     return out
 
@@ -117,14 +117,18 @@ def benchmark(suite):
                 }
                 with contextlib.chdir(location), duckdb.connect(config=config) as c:
                     c.execute("SET enable_progress_bar=false;LOAD ducklake")
+                    module = previous if mode == "previous" else binary
+                    legacy = mode == "previous" and module.stem == "stacktakt_optimizer"
+                    name = "stacktakt_optimizer" if legacy else "ducklake_optimizer"
+                    trace_prefix = "STACKTAKT " if legacy else "DUCKLAKE_OPTIMIZER "
                     if mode != "stock":
-                        c.execute("LOAD '" + str(previous if mode=="previous" else binary).replace("'", "''") + "'")
+                        c.execute("LOAD '" + str(module).replace("'", "''") + "'")
                     assert c.execute(
                         "SELECT loaded FROM duckdb_extensions() WHERE extension_name='ducklake'"
                     ).fetchone() == (True,)
                     assert bool(
                         c.execute(
-                            "SELECT 1 FROM duckdb_extensions() WHERE extension_name='stacktakt_optimizer' AND loaded"
+                            f"SELECT 1 FROM duckdb_extensions() WHERE extension_name='{name}' AND loaded"
                         ).fetchone()
                     ) == (mode != "stock")
                     c.execute(
@@ -135,12 +139,12 @@ def benchmark(suite):
                     ).fetchone() == ("lake", "main")
                     if mode != "stock":
                         c.execute(
-                            f"SET stacktakt_optimizer_scope='session'; SET stacktakt_optimizer_mode='shared'; SET stacktakt_optimizer_trace=true"
+                            f"SET {name}_scope='session'; SET {name}_mode='shared'; SET {name}_trace=true"
                         )
-                        c.execute("SET stacktakt_optimizer_tables='" + tables + "'")
+                        c.execute(f"SET {name}_tables='" + tables + "'")
                         assert (
                             c.execute(
-                                "SELECT current_setting('stacktakt_optimizer_min_rows')"
+                                f"SELECT current_setting('{name}_min_rows')"
                             ).fetchone()[0]
                             == meta["min_rows"][mode]
                         )
@@ -169,7 +173,7 @@ def benchmark(suite):
                             schedule=([(i,q,ph) for ph in phases for i,q in queries] if delayed else
                                       [(i,q,ph) for i,q in queries for ph in phases])
                             for i,sql,phase in schedule:
-                                ans = timed(c, sql, log)
+                                ans = timed(c, sql, log, trace_prefix)
                                 row = dict(
                                         query=i, rep=rep, mode=mode, phase=phase, **ans
                                     )

@@ -3,7 +3,7 @@
 From the repository root, choose your native platform and check the binary digest against the build under review. Use an isolated environment with DuckDB 2.0.1 and DuckLake installed. These checks only create temporary local data. No test requires credentials.
 
 ```sh
-export BINARY="$PWD/build/linux_amd64/stacktakt_optimizer.duckdb_extension"
+export BINARY="$PWD/build/linux_amd64/ducklake_optimizer.duckdb_extension"
 export EXPECTED_SHA256=$(sha256sum "$BINARY" | cut -d' ' -f1)
 export MODE=shared
 python tests/stress/boundaries.py

@@ -51,7 +51,7 @@ def reader(k):
         with db.cursor() as c:
             enable(c, mode, "trusted_instance")
             if small:
-                c.execute("SET stacktakt_optimizer_min_rows=10000")
+                c.execute("SET ducklake_optimizer_min_rows=10000")
             for i in range(commits):
                 n = initial + batch * i
                 c.execute("BEGIN")

@@ -3,7 +3,7 @@
 Use a fresh checkout and the same stock DuckDB 2.0.1 build as the extension. Run from the project root after the main build. The scripts only enable unsigned mode for local test modules. Use modules you built or independently verified. Do not pass untrusted binaries.
 
 ```sh
-export BINARY="$PWD/build/linux_amd64/stacktakt_optimizer.duckdb_extension"
+export BINARY="$PWD/build/linux_amd64/ducklake_optimizer.duckdb_extension"
 export EXPECTED_SHA256=$(sha256sum "$BINARY" | cut -d' ' -f1)
 python tests/workload.py
 python benchmark/compare.py dashboard --out dashboard.json

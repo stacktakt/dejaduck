@@ -11,10 +11,10 @@ def got(c,sql,params=None):
     if 'ORDER BY' not in sql.upper():values.sort(key=repr)
     return (schema,values),es
 def check(c,label,q,want='exact_hit',params=None,scope='session'):
-    c.execute("SET stacktakt_optimizer_scope='off'")
+    c.execute("SET ducklake_optimizer_scope='off'")
     ref,es=got(c,q,params)
     assert not es
-    c.execute("SET stacktakt_optimizer_scope='"+scope+"'")
+    c.execute("SET ducklake_optimizer_scope='"+scope+"'")
     first,a=got(c,q,params)
     again,b=got(c,q,params)
     assert ref==first==again,(label,ref[1][:3],first[1][:3],again[1][:3])
@@ -36,7 +36,7 @@ with lake(threads=4,memory="512MB") as c:
     enable(c,'shared',tables=tables)
     join="SELECT d.label,COUNT(DISTINCT e.amt) AS buyers FROM sales.events e JOIN sales.dimension d ON e.grp=d.id GROUP BY 1 ORDER BY 1"
     check(c,'join',join)
-    c.execute("SET stacktakt_optimizer_tables='lake.sales.events'")
+    c.execute("SET ducklake_optimizer_tables='lake.sales.events'")
     check(c,'join_unapproved',join,'none')
     enable(c,'shared',tables=tables)
     c.execute("UPDATE sales.dimension SET label='fresh' WHERE id=1")

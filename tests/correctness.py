@@ -19,10 +19,10 @@ tables = "lake.sales.events,lake.sales.many"
 
 def enable(c, scope="session", threshold=0):
     c.execute("USE lake")
-    c.execute(f"SET stacktakt_optimizer_scope='{scope}'")
-    c.execute(f"SET stacktakt_optimizer_tables='{tables}'")
-    c.execute(f"SET stacktakt_optimizer_min_rows={threshold}")
-    c.execute("SET stacktakt_optimizer_trace=true")
+    c.execute(f"SET ducklake_optimizer_scope='{scope}'")
+    c.execute(f"SET ducklake_optimizer_tables='{tables}'")
+    c.execute(f"SET ducklake_optimizer_min_rows={threshold}")
+    c.execute("SET ducklake_optimizer_trace=true")
 
 
 def execute(c, q):
@@ -43,7 +43,7 @@ def check(c, q, expected, trace=None):
         got = [
             x.split()[1]
             for x in f.read().decode().splitlines()
-            if x.startswith("STACKTAKT ")
+            if x.startswith("DUCKLAKE_OPTIMIZER ")
         ]
     assert rows == expected, (q, rows[:5], expected[:5])
     if trace is not None:
@@ -68,7 +68,7 @@ def main(db):
     db.execute(
         "CREATE SCHEMA sales; CREATE TABLE sales.events(amount BIGINT, delivered BOOLEAN)"
     )
-    db.execute("SET stacktakt_optimizer_trace=true")
+    db.execute("SET ducklake_optimizer_trace=true")
     check(db, total, [(None,)], [])
     enable(db)
     check(db, total, [(None,)], ["fill"])
@@ -100,7 +100,7 @@ def main(db):
         check(other, yes, [(9,)], ["fill"])
         enable(db, "trusted_instance")
         check(db, no, [(3,)], ["hit"])
-        db.execute("SET stacktakt_optimizer_tables=''")
+        db.execute("SET ducklake_optimizer_tables=''")
         check(db, no, [(3,)], [])
         enable(db, "trusted_instance")
         db.execute("begin")
@@ -155,10 +155,10 @@ def main(db):
     check(db, yes, [(10,)], [])
     db.execute("set memory_limit='256MB'")
     for q in [
-        "SELECT stacktakt_read(1::UBIGINT)",
-        "SELECT stacktakt_final_read(1::UBIGINT)",
-        "SELECT stacktakt_final_capture(1,1,1::UBIGINT)",
-        "SELECT stacktakt_capture(1,1,1::UBIGINT)",
+        "SELECT ducklake_optimizer_read(1::UBIGINT)",
+        "SELECT ducklake_optimizer_final_read(1::UBIGINT)",
+        "SELECT ducklake_optimizer_final_capture(1,1,1::UBIGINT)",
+        "SELECT ducklake_optimizer_capture(1,1,1::UBIGINT)",
     ]:
         try:
             db.execute(q)

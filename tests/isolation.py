@@ -15,17 +15,17 @@ def verify_sessions(db):
     with db.cursor() as reader:
         reader.execute("USE lake")
         settings = reader.execute(
-            "SELECT current_setting('stacktakt_optimizer_scope'), current_setting('stacktakt_optimizer_tables')"
+            "SELECT current_setting('ducklake_optimizer_scope'), current_setting('ducklake_optimizer_tables')"
         ).fetchone()
         assert settings == ("off", ""), settings
         check(db, yes, [(9,)], ["fill"])
-        reader.execute("SET stacktakt_optimizer_trace=true")
+        reader.execute("SET ducklake_optimizer_trace=true")
         check(reader, no, [(3,)], [])
         enable(reader, "session")
         check(reader, no, [(3,)], ["fill"])
         enable(reader, "trusted_instance")
         check(reader, no, [(3,)], ["hit"])
-        reader.execute("RESET stacktakt_optimizer_scope")
+        reader.execute("RESET ducklake_optimizer_scope")
         check(reader, yes, [(9,)], [])
     print("PASS default scope, trusted sharing and reset")
 
@@ -117,7 +117,7 @@ def verify_weight_limit(db):
         "CREATE TABLE sales.wide AS SELECT repeat(s,200000) AS k, 1::BIGINT AS v FROM (VALUES ('a'),('b'),('c')) t(s)"
     )
     enable(db)
-    db.execute("SET stacktakt_optimizer_tables='lake.sales.wide'")
+    db.execute("SET ducklake_optimizer_tables='lake.sales.wide'")
     q = "SELECT k, SUM(v) AS x FROM sales.wide GROUP BY k ORDER BY k"
     rows = [(s * 200000, 1) for s in "abc"]
     for _ in range(2):

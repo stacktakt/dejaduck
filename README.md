@@ -1,5 +1,7 @@
 # DuckLake Optimizer
 
+DuckLake Optimizer (`ducklake_optimizer`) is an independent community project for DuckDB.
+
 Two charts ask for delivered and undelivered sales. The second chart can use the grouped totals computed for the first. A refresh of the first chart can reuse its finished answer. This experimental C++ extension checks the DuckLake snapshot before either kind of reuse.
 
 Each chart still submits its original SQL separately. The extension runs inside stock DuckDB 2.0.1 without a separate server, proxy or engine patch. MIT licensed. **Source preview.** Signed binaries are pending. See the [validation report and limitations](VALIDATION.md) before enabling it.
@@ -41,11 +43,11 @@ The demo opts in for one table and lowers the row threshold for a four-row examp
 
 ```sql
 USE lake;
-SET stacktakt_optimizer_tables = 'lake.sales.events';
-SET stacktakt_optimizer_scope = 'session';
-SET stacktakt_optimizer_mode = 'hybrid';
-SET stacktakt_optimizer_min_rows = 0;
-SET stacktakt_optimizer_trace = true;
+SET ducklake_optimizer_tables = 'lake.sales.events';
+SET ducklake_optimizer_scope = 'session';
+SET ducklake_optimizer_mode = 'hybrid';
+SET ducklake_optimizer_min_rows = 0;
+SET ducklake_optimizer_trace = true;
 
 SELECT SUM(amount) AS total FROM sales.events WHERE delivered = TRUE;
 SELECT SUM(amount) AS total FROM sales.events WHERE delivered = TRUE;
@@ -56,7 +58,7 @@ The first query returns **9** and stores both the grouped totals and final answe
 
 ## Choose a mode
 
-| Setting for `stacktakt_optimizer_mode` | What gets reused |
+| Setting for `ducklake_optimizer_mode` | What gets reused |
 |---|---|
 | `grouped` (default) | Intermediate totals from compatible queries |
 | `exact` | Small, complete results matching the original SQL and execution context |
