@@ -1,0 +1,146 @@
+[
+  {
+    "binaries": {
+      "combined": "57dae26ea193de27bce3549f1cb47bbf1757069f6bd39387e4a86e87932cedbd",
+      "stock": "ac0a97fdcac3ac914521fcffe8ab8029f309f61d3f33c0cfaeaec5e28a1ca0af"
+    },
+    "build": {
+      "bytes": 1362398170,
+      "cpu": 12.056448799000002,
+      "gets": 2878,
+      "heads": 0,
+      "http_p99_us": 130567.13999999994,
+      "http_us": 122131161,
+      "puts": 5,
+      "requests": 2883,
+      "storage": 21345,
+      "wall": 17.769986092999943
+    },
+    "ducklake": "08089b16dc",
+    "inputs": {
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389",
+      "libduckdb.so": "8c21ed8e6016bda56658332f00cc3c36c9fe37950a18ce5fd25d963d848e2b8b"
+    },
+    "lines": 100000000,
+    "remote": true,
+    "setup": {
+      "bytes": 0,
+      "gets": 0,
+      "heads": 0,
+      "http_p99_us": 135941.4000000001,
+      "http_us": 15859527,
+      "puts": 161,
+      "requests": 161
+    },
+    "worker": 0
+  },
+  {
+    "binaries": {
+      "combined": "57dae26ea193de27bce3549f1cb47bbf1757069f6bd39387e4a86e87932cedbd",
+      "stock": "ac0a97fdcac3ac914521fcffe8ab8029f309f61d3f33c0cfaeaec5e28a1ca0af"
+    },
+    "build": {
+      "bytes": 1362398170,
+      "cpu": 13.951583999999997,
+      "gets": 2878,
+      "heads": 0,
+      "http_p99_us": 130977.95999999993,
+      "http_us": 124982605,
+      "puts": 5,
+      "requests": 2883,
+      "storage": 21650,
+      "wall": 18.400377098000035
+    },
+    "ducklake": "08089b16dc",
+    "inputs": {
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389",
+      "libduckdb.so": "8c21ed8e6016bda56658332f00cc3c36c9fe37950a18ce5fd25d963d848e2b8b"
+    },
+    "lines": 100000000,
+    "remote": true,
+    "setup": {
+      "bytes": 0,
+      "gets": 0,
+      "heads": 0,
+      "http_p99_us": 190334.80000000005,
+      "http_us": 18772614,
+      "puts": 161,
+      "requests": 161
+    },
+    "worker": 1
+  },
+  {
+    "binaries": {
+      "combined": "57dae26ea193de27bce3549f1cb47bbf1757069f6bd39387e4a86e87932cedbd",
+      "stock": "ac0a97fdcac3ac914521fcffe8ab8029f309f61d3f33c0cfaeaec5e28a1ca0af"
+    },
+    "build": {
+      "bytes": 1362398170,
+      "cpu": 12.296095347000005,
+      "gets": 2878,
+      "heads": 0,
+      "http_p99_us": 139393.53999999975,
+      "http_us": 125005878,
+      "puts": 5,
+      "requests": 2883,
+      "storage": 22121,
+      "wall": 17.97329017499999
+    },
+    "ducklake": "08089b16dc",
+    "inputs": {
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389",
+      "libduckdb.so": "8c21ed8e6016bda56658332f00cc3c36c9fe37950a18ce5fd25d963d848e2b8b"
+    },
+    "lines": 100000000,
+    "remote": true,
+    "setup": {
+      "bytes": 0,
+      "gets": 0,
+      "heads": 0,
+      "http_p99_us": 145260.80000000008,
+      "http_us": 15911094,
+      "puts": 161,
+      "requests": 161
+    },
+    "worker": 2
+  },
+  {
+    "binaries": {
+      "combined": "57dae26ea193de27bce3549f1cb47bbf1757069f6bd39387e4a86e87932cedbd",
+      "stock": "ac0a97fdcac3ac914521fcffe8ab8029f309f61d3f33c0cfaeaec5e28a1ca0af"
+    },
+    "build": {
+      "bytes": 1362398170,
+      "cpu": 12.202561052999997,
+      "gets": 2878,
+      "heads": 0,
+      "http_p99_us": 123199.17999999985,
+      "http_us": 116844288,
+      "puts": 5,
+      "requests": 2883,
+      "storage": 21485,
+      "wall": 16.976881341999842
+    },
+    "ducklake": "08089b16dc",
+    "inputs": {
+      "dashboard.sql": "58fcab476853c0253a8ee934286a4e28d25862e7cfec36002ca1c9d6d96e3738",
+      "fixture.py": "3410bda074c0f4dfb82121e67eacf3613d2a8b4562acd9dc0d6e02eda54dd389",
+      "libduckdb.so": "8c21ed8e6016bda56658332f00cc3c36c9fe37950a18ce5fd25d963d848e2b8b"
+    },
+    "lines": 100000000,
+    "remote": true,
+    "setup": {
+      "bytes": 0,
+      "gets": 0,
+      "heads": 0,
+      "http_p99_us": 135301.80000000002,
+      "http_us": 16164513,
+      "puts": 161,
+      "requests": 161
+    },
+    "worker": 3
+  }
+]

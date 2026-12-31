@@ -1,5 +1,8 @@
 # Reproduce the measurements
 
+For the separate [cold dashboard prototype results](results/prototype/README.md), run `python benchmark/results/prototype/check.py`. The instructions below cover the released extension.
+
+
 Use [the offline checker](../VALIDATION.md#verify-the-evidence) to inspect the saved measurements. To collect new results, follow the [build instructions](../README.md#try-it-locally) with DuckDB 2.0.1 and the matching DuckLake extension. Run all commands below from the repository root. Only use a module you built yourself or independently verified.
 
 ## Quick local dashboard

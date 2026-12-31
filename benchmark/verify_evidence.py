@@ -126,3 +126,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    print("Separate research prototype comparison")
+    runpy.run_path(str(root.parent / "prototype/check.py"), run_name="__main__")
